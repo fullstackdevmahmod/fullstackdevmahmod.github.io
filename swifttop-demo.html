@@ -232,12 +232,13 @@ main{max-width:1180px;margin:0 auto;padding:6px 16px 118px}
 }
 .txn + .txn{border-top:1px solid var(--line)}
 .txn .tic{width:43px;height:43px;border-radius:14px;display:grid;place-items:center;flex:none}
-.txn .mid{flex:1;min-width:0}
-.txn .title{font-weight:700;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.txn .sub{color:var(--muted);font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.txn .amt{font-weight:800;font-size:15px;text-align:right;white-space:nowrap}
+.txn .mid{flex:1 1 auto;min-width:0}
+.txn .title{display:block;font-weight:700;font-size:14.5px;line-height:1.3;overflow-wrap:break-word}
+.txn .sub{display:block;color:var(--muted);font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
+.txn .right{flex:none;text-align:right}
+.txn .amt{display:block;font-weight:800;font-size:15px;text-align:right;white-space:nowrap}
 .txn .amt.credit{color:var(--green)}
-.txn .when{color:var(--muted);font-size:11.5px;text-align:right}
+.txn .when{display:block;color:var(--muted);font-size:11.5px;text-align:right;white-space:nowrap;margin-top:2px}
 .empty{padding:34px 20px;text-align:center;color:var(--muted)}
 .empty .ic{width:40px;height:40px;margin:0 auto 10px;color:var(--line)}
 .home-grid{display:grid;gap:0}
@@ -1260,9 +1261,9 @@ function txnRow(txn){
   var sign = txn.kind === 'credit' ? '+' : '−';
   return '<button class="txn" data-act="txn" data-ref="' + esc(txn.ref) + '">' +
     '<span class="tic ' + si[1] + '">' + icon(si[0]) + '</span>' +
-    '<span class="mid"><span class="title">' + esc(title) + '</span><br/>' +
+    '<span class="mid"><span class="title">' + esc(title) + '</span>' +
     '<span class="sub">' + esc(sub) + '</span></span>' +
-    '<span><span class="amt ' + txn.kind + '">' + sign + money(txn.amount) + '</span><br/>' +
+    '<span class="right"><span class="amt ' + txn.kind + '">' + sign + money(txn.amount) + '</span>' +
     '<span class="when">' + esc(timeLabel(txn.when)) + '</span></span></button>';
 }
 function renderHome(){
