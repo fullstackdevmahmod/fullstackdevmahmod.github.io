@@ -1,0 +1,1968 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<meta name="robots" content="noindex, nofollow" />
+<link rel="icon" href="data:," />
+<title>SwiftTop VTU Demo</title>
+<style>
+:root{
+  --bg:#edf3f3; --surface:#ffffff; --surface2:#f3f8f8; --ink:#102a38; --muted:#5c7180;
+  --line:#dbe7e7; --teal:#0b7a78; --teal2:#0aa39a; --teal-soft:#e2f2f1; --navy:#0a2e42;
+  --amber:#b97a12; --amber-soft:#fdf0d8; --red:#c23b3b; --red-soft:#fbe9e9;
+  --green:#0e7c55; --green-soft:#e2f3ec; --shadow:0 10px 30px rgba(10,46,66,.10);
+  --shadow-sm:0 2px 10px rgba(10,46,66,.07); --radius:18px;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#08161f; --surface:#0f2431; --surface2:#13303f; --ink:#eaf4f4; --muted:#9db4be;
+    --line:#1e3f4f; --teal:#2bb3ac; --teal2:#35c9bd; --teal-soft:#123a3d; --navy:#0a2e42;
+    --amber:#f0b84e; --amber-soft:#3a2f14; --red:#ff8a8a; --red-soft:#3d1d1d;
+    --green:#4cc38a; --green-soft:#123528; --shadow:0 10px 30px rgba(0,0,0,.45);
+    --shadow-sm:0 2px 10px rgba(0,0,0,.35);
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  font-size:15px; line-height:1.45;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:none;padding:0}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{
+  outline:3px solid rgba(10,163,154,.45); outline-offset:2px;
+}
+.ic{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.ic.sm{width:17px;height:17px}.ic.lg{width:27px;height:27px}
+h1,h2,h3{margin:0;line-height:1.2}
+p{margin:0}
+.muted{color:var(--muted)} .small{font-size:13px} .tiny{font-size:12px}
+.demo-badge{
+  display:inline-flex;align-items:center;gap:6px;background:var(--amber-soft);color:var(--amber);
+  font-size:11px;font-weight:800;letter-spacing:.06em;padding:4px 9px;border-radius:999px;white-space:nowrap;
+}
+.demo-badge::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--amber)}
+.brand-mark{
+  width:44px;height:44px;border-radius:13px;flex:none;display:grid;place-items:center;color:#fff;
+  background:linear-gradient(140deg,#0aa39a,#0a2e42);font-weight:900;font-size:17px;letter-spacing:.02em;
+  box-shadow:var(--shadow-sm);
+}
+.brand-mark.sm{width:36px;height:36px;border-radius:11px;font-size:14px}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;
+  padding:12px 20px;border-radius:14px;font-weight:700;font-size:15px;text-decoration:none;
+  transition:transform .12s ease,background .15s ease,opacity .15s ease;
+}
+.btn:active{transform:scale(.98)}
+.btn-primary{background:var(--teal);color:#fff}
+.btn-primary:hover{background:var(--teal2)}
+.btn-navy{background:var(--navy);color:#fff}
+.btn-ghost{background:var(--surface2);color:var(--ink);border:1px solid var(--line)}
+.btn-block{width:100%}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.btn-sm{min-height:40px;padding:8px 14px;border-radius:11px;font-size:14px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow-sm)}
+.field label{display:block;font-size:13px;font-weight:700;margin-bottom:7px}
+.field .hint{font-size:12.5px;color:var(--muted);margin-top:6px}
+.field .error{font-size:13px;color:var(--red);margin-top:6px;font-weight:600}
+.input,select.input,textarea.input{
+  width:100%;min-width:0;max-width:100%;min-height:50px;padding:12px 14px;border-radius:13px;border:1.5px solid var(--line);
+  background:var(--surface);font-size:16px;
+}
+.field{min-width:0}
+.admin-grid>div>*,.adj-form>*,.card-fields>*{min-width:0}
+.input:focus{border-color:var(--teal);outline:none;box-shadow:0 0 0 3px rgba(10,163,154,.22)}
+textarea.input{min-height:76px;resize:vertical;font-size:15px}
+.switch{position:relative;width:52px;height:32px;flex:none;display:inline-block}
+.switch input{
+  -webkit-appearance:none;appearance:none;width:52px;height:32px;margin:0;cursor:pointer;
+  border-radius:999px;background:var(--line);transition:background .18s;position:relative;display:block;
+}
+.switch input::after{
+  content:"";position:absolute;top:3px;left:3px;width:26px;height:26px;border-radius:50%;
+  background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.3);transition:transform .18s;
+}
+.switch input:checked{background:var(--teal)}
+.switch input:checked::after{transform:translateX(20px)}
+.switch .track{display:none}
+.switch input:focus-visible{outline:3px solid rgba(10,163,154,.45);outline-offset:2px}
+
+/* ---------- Sign in ---------- */
+#signin{min-height:100dvh;display:flex;flex-direction:column}
+.signin-wrap{flex:1;display:grid;width:100%;max-width:1180px;margin:0 auto}
+.signin-hero{
+  background:linear-gradient(155deg,#0d3d57 0%,#0a2e42 55%,#0b5a58 130%);color:#eaf6f5;
+  padding:30px 22px 26px;border-radius:0 0 28px 28px;
+}
+.signin-hero .brand-row{display:flex;align-items:center;gap:12px;margin-bottom:24px}
+.signin-hero .brand-name{font-size:21px;font-weight:900;letter-spacing:.01em}
+.signin-hero h1{font-size:27px;font-weight:850;max-width:15em}
+.signin-hero .sub{color:#b9d8d6;margin-top:10px;max-width:34em}
+.hero-points{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:12px}
+.hero-points li{display:flex;gap:10px;align-items:flex-start;font-weight:600}
+.hero-points .ic{color:#3fd3c6;margin-top:1px}
+.signin-panel{padding:24px 20px 30px;display:flex;flex-direction:column;justify-content:center}
+.signin-card{max-width:440px;width:100%;margin:0 auto}
+.signin-card h2{font-size:22px;font-weight:850}
+.signin-form{display:grid;gap:16px;margin-top:20px}
+.signin-note{
+  display:flex;gap:9px;align-items:flex-start;background:var(--amber-soft);color:var(--ink);
+  border-radius:13px;padding:12px 14px;font-size:13.5px;margin-top:18px;
+}
+.signin-note .ic{color:var(--amber);margin-top:1px}
+.credit{text-align:center;color:var(--muted);font-size:13px;padding:18px 16px 6px}
+@media(min-width:900px){
+  .signin-wrap{grid-template-columns:1.05fr .95fr;align-items:stretch;padding:28px;gap:28px}
+  .signin-hero{border-radius:28px;padding:44px 40px;display:flex;flex-direction:column;justify-content:center}
+  .signin-hero h1{font-size:36px}
+  .signin-panel{padding:20px 10px}
+}
+
+/* ---------- App shell ---------- */
+#app{display:none}
+#app.on{display:block}
+.topbar{
+  position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bg) 88%,transparent);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+}
+.topbar-inner{
+  max-width:1180px;margin:0 auto;padding:12px 16px;display:flex;align-items:center;gap:11px;
+}
+.topbar .brand-name{font-size:18px;font-weight:900}
+.topbar .spacer{flex:1}
+.icon-btn{
+  width:42px;height:42px;border-radius:13px;display:grid;place-items:center;position:relative;
+  background:var(--surface);border:1px solid var(--line);color:var(--ink);
+}
+.icon-btn .dot{position:absolute;top:9px;right:10px;width:8px;height:8px;border-radius:50%;background:var(--red);border:2px solid var(--surface)}
+.avatar{
+  width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:14px;
+  background:linear-gradient(140deg,#0aa39a,#0a2e42);color:#fff;flex:none;
+}
+main{max-width:1180px;margin:0 auto;padding:6px 16px 118px}
+.page{display:none}
+.page.on{display:block;animation:pagein .22s ease}
+@keyframes pagein{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.page-head{display:flex;align-items:center;gap:12px;margin:8px 0 18px}
+.page-head h2{font-size:21px;font-weight:850}
+.page-head .sub{color:var(--muted);font-size:13.5px;margin-top:2px}
+.back-btn{
+  width:42px;height:42px;border-radius:13px;display:grid;place-items:center;flex:none;
+  background:var(--surface);border:1px solid var(--line);
+}
+.section-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:26px 0 12px}
+.section-head h3{font-size:16.5px;font-weight:800}
+.link-btn{color:var(--teal);font-weight:700;font-size:14px;min-height:36px;display:inline-flex;align-items:center;gap:3px;padding:4px 2px}
+
+/* Announcement */
+.announce{
+  display:flex;gap:11px;align-items:flex-start;background:var(--teal-soft);border:1px solid var(--line);
+  border-radius:16px;padding:13px 14px;margin-bottom:16px;
+}
+.announce .ic{color:var(--teal);margin-top:1px}
+.announce p{flex:1;font-size:14px}
+.announce b{color:var(--teal)}
+.announce .x{width:36px;height:36px;margin:-6px -6px -6px 0;display:grid;place-items:center;color:var(--muted);border-radius:10px}
+
+/* Wallet + home */
+.greeting{margin:6px 0 16px}
+.greeting h2{font-size:22px;font-weight:850}
+.greeting p{color:var(--muted);margin-top:3px}
+.wallet-card{
+  border-radius:22px;padding:22px;color:#eaf6f5;position:relative;overflow:hidden;
+  background:linear-gradient(140deg,#0d3d57 0%,#0a2e42 52%,#0b6b66 125%);
+  box-shadow:var(--shadow);
+}
+.wallet-card::after{
+  content:"";position:absolute;right:-70px;top:-90px;width:230px;height:230px;border-radius:50%;
+  border:34px solid rgba(63,211,198,.16);pointer-events:none;
+}
+.wallet-top{display:flex;align-items:center;gap:8px;color:#b9d8d6;font-size:13.5px;font-weight:600;position:relative;z-index:1}
+.eye-btn{width:38px;height:38px;display:grid;place-items:center;color:#b9d8d6;border-radius:10px;margin:-8px 0}
+.wallet-balance{font-size:34px;font-weight:900;letter-spacing:-.01em;margin-top:2px;position:relative;z-index:1}
+.wallet-acct{color:#b9d8d6;font-size:13px;margin-top:5px;position:relative;z-index:1}
+.wallet-actions{display:flex;gap:10px;margin-top:18px;position:relative;z-index:1;flex-wrap:wrap}
+.wallet-actions .btn{min-height:46px}
+.btn-white{background:#fff;color:var(--navy)}
+.btn-outline-w{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.35)}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:18px}
+.tile{
+  background:var(--surface);border:1px solid var(--line);border-radius:17px;padding:15px 6px 12px;
+  display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;text-decoration:none;color:var(--ink);
+  box-shadow:var(--shadow-sm);min-height:96px;justify-content:center;transition:transform .12s ease;
+}
+.tile:active{transform:scale(.96)}
+.tile .tic{width:46px;height:46px;border-radius:15px;display:grid;place-items:center}
+.tile .tlabel{font-size:13px;font-weight:700;line-height:1.2}
+.tile .tsub{font-size:11px;color:var(--muted);line-height:1.1;margin-top:-5px}
+.tint-teal{background:#dff2f1;color:#0b7a78}.tint-sky{background:#e0eefb;color:#1668b4}
+.tint-amber{background:#fdf0d8;color:#a86e0a}.tint-coral{background:#fde7e2;color:#c24a2e}
+.tint-green{background:#e2f3ec;color:#0e7c55}.tint-slate{background:#e6edf2;color:#3d5a6e}
+.tint-rose{background:#fbe6ee;color:#b2336b}.tint-navy{background:#e0eaf2;color:#0a2e42}
+@media(prefers-color-scheme:dark){
+  .tint-teal{background:#123a3d;color:#3fd3c6}.tint-sky{background:#14304a;color:#6cb6f5}
+  .tint-amber{background:#3a2f14;color:#f0b84e}.tint-coral{background:#3d231c;color:#ff9d7a}
+  .tint-green{background:#123528;color:#4cc38a}.tint-slate{background:#1c3444;color:#a8c3d4}
+  .tint-rose{background:#3a1c2b;color:#f08ab8}.tint-navy{background:#16344a;color:#9fc6e0}
+}
+.popular-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pop-card{
+  background:var(--surface);border:1px solid var(--line);border-radius:17px;padding:15px;text-align:left;
+  box-shadow:var(--shadow-sm);display:flex;flex-direction:column;gap:5px;min-height:118px;
+}
+.pop-card .net-row{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:var(--muted)}
+.pop-card .size{font-size:21px;font-weight:900}
+.pop-card .price-row{display:flex;align-items:center;justify-content:space-between;margin-top:auto}
+.pop-card .price{font-weight:800;color:var(--teal);font-size:16px}
+.pop-card .buy-pill{background:var(--teal-soft);color:var(--teal);font-weight:800;font-size:12.5px;padding:5px 11px;border-radius:999px}
+.net-badge{
+  width:30px;height:30px;border-radius:9px;display:grid;place-items:center;font-weight:900;font-size:12px;flex:none;
+}
+.net-MTN{background:#f7c948;color:#4a3600}.net-Airtel{background:#e0301e;color:#fff}
+.net-Glo{background:#159947;color:#fff}.net-9mobile{background:#8ac53f;color:#213a00}
+.net-generic{background:var(--teal-soft);color:var(--teal)}
+.txn-list{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow-sm);overflow:hidden}
+.txn{
+  width:100%;display:flex;align-items:center;gap:12px;padding:14px 15px;text-align:left;min-height:66px;
+}
+.txn + .txn{border-top:1px solid var(--line)}
+.txn .tic{width:43px;height:43px;border-radius:14px;display:grid;place-items:center;flex:none}
+.txn .mid{flex:1;min-width:0}
+.txn .title{font-weight:700;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.txn .sub{color:var(--muted);font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.txn .amt{font-weight:800;font-size:15px;text-align:right;white-space:nowrap}
+.txn .amt.credit{color:var(--green)}
+.txn .when{color:var(--muted);font-size:11.5px;text-align:right}
+.empty{padding:34px 20px;text-align:center;color:var(--muted)}
+.empty .ic{width:40px;height:40px;margin:0 auto 10px;color:var(--line)}
+.home-grid{display:grid;gap:0}
+.home-grid>*,.admin-grid>*,.fund-wrap>*,.tiles>*,.popular-grid>*,.provider-row>*,
+.plan-grid>*,.amount-grid>*,.stat-grid>*,.ref-stats>*,.signin-wrap>*{min-width:0}
+@media(min-width:1024px){
+  .home-grid{grid-template-columns:1.05fr .95fr;gap:26px;align-items:start}
+  .tiles{grid-template-columns:repeat(4,1fr)}
+  .popular-grid{grid-template-columns:1fr 1fr}
+}
+@media(min-width:640px) and (max-width:1023px){
+  .popular-grid{grid-template-columns:repeat(4,1fr)}
+  .tiles{gap:14px}
+}
+
+/* Bottom nav */
+.bottom-nav{
+  position:fixed;left:0;right:0;bottom:0;z-index:50;
+  background:color-mix(in srgb,var(--surface) 94%,transparent);
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  border-top:1px solid var(--line);
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+}
+.bottom-nav-inner{max-width:760px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr);padding:6px 8px 4px}
+.nav-btn{
+  display:flex;flex-direction:column;align-items:center;gap:2px;padding:7px 2px 5px;border-radius:13px;
+  color:var(--muted);font-size:11.5px;font-weight:700;min-height:54px;justify-content:center;
+}
+.nav-btn.active{color:var(--teal)}
+.nav-btn .ic{width:23px;height:23px}
+.nav-fund{position:relative;color:var(--teal)}
+.nav-fund .fab{
+  width:48px;height:48px;border-radius:16px;display:grid;place-items:center;margin-top:-22px;
+  background:linear-gradient(140deg,#0aa39a,#0b7a78);color:#fff;box-shadow:0 8px 18px rgba(11,122,120,.4);
+  border:3px solid var(--surface);
+}
+.nav-fund .fab .ic{width:24px;height:24px}
+
+/* Buy flow */
+.buy-wrap{max-width:760px;margin:0 auto}
+.step-label{font-size:13px;font-weight:800;margin:20px 0 10px;display:flex;align-items:center;gap:8px}
+.step-label .n{
+  width:22px;height:22px;border-radius:50%;background:var(--teal-soft);color:var(--teal);
+  display:grid;place-items:center;font-size:12px;font-weight:900;flex:none;
+}
+.provider-row{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
+.provider-row.cols3{grid-template-columns:repeat(3,1fr)}
+.provider{
+  background:var(--surface);border:1.5px solid var(--line);border-radius:15px;padding:12px 4px;
+  display:flex;flex-direction:column;align-items:center;gap:7px;font-weight:700;font-size:13.5px;min-height:84px;justify-content:center;
+}
+.provider.selected{border-color:var(--teal);background:var(--teal-soft);box-shadow:0 0 0 1px var(--teal) inset}
+.provider .net-badge{width:34px;height:34px;border-radius:11px;font-size:13px}
+.plan-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+@media(min-width:640px){.plan-grid{grid-template-columns:repeat(4,1fr)}}
+.plan{
+  background:var(--surface);border:1.5px solid var(--line);border-radius:15px;padding:13px 8px;text-align:center;
+  display:flex;flex-direction:column;gap:2px;align-items:center;min-height:88px;justify-content:center;position:relative;
+}
+.plan.selected{border-color:var(--teal);background:var(--teal-soft);box-shadow:0 0 0 1px var(--teal) inset}
+.plan .size{font-size:17px;font-weight:900}
+.plan .validity{font-size:11.5px;color:var(--muted)}
+.plan .price{font-weight:800;color:var(--teal);font-size:14.5px;margin-top:3px}
+.amount-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+@media(min-width:640px){.amount-grid{grid-template-columns:repeat(6,1fr)}}
+.amount-chip{
+  background:var(--surface);border:1.5px solid var(--line);border-radius:14px;padding:14px 4px;
+  font-weight:800;font-size:15px;min-height:52px;
+}
+.amount-chip.selected{border-color:var(--teal);background:var(--teal-soft);color:var(--teal);box-shadow:0 0 0 1px var(--teal) inset}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--surface2);border:1px solid var(--line);border-radius:14px;padding:4px}
+.seg button{min-height:44px;border-radius:11px;font-weight:700;color:var(--muted)}
+.seg button.selected{background:var(--surface);color:var(--teal);box-shadow:var(--shadow-sm)}
+.summary-card{padding:16px;margin-top:22px}
+.summary-row{display:flex;justify-content:space-between;gap:16px;padding:7px 0;font-size:14.5px}
+.summary-row .k{color:var(--muted)}
+.summary-row .v{font-weight:700;text-align:right;word-break:break-word}
+.summary-row.total{border-top:1px dashed var(--line);margin-top:6px;padding-top:13px;font-size:16px}
+.summary-row.total .v{color:var(--teal);font-weight:900}
+.summary-row .v.warn{color:var(--red)}
+.buy-cta{margin-top:18px}
+.demo-fill{margin-top:8px}
+
+/* Fund */
+.fund-wrap{max-width:760px;margin:0 auto;display:grid;gap:16px}
+@media(min-width:900px){.fund-wrap{grid-template-columns:1fr 1fr;align-items:start}}
+.fund-card{padding:20px}
+.fund-card h3{font-size:16px;font-weight:800;display:flex;align-items:center;gap:9px}
+.fund-card h3 .ic{color:var(--teal)}
+.acct-box{background:var(--surface2);border:1px dashed var(--line);border-radius:15px;padding:15px;margin-top:14px}
+.acct-num{font-size:24px;font-weight:900;letter-spacing:.06em;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.copy-btn{
+  display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:7px 12px;border-radius:10px;
+  background:var(--teal-soft);color:var(--teal);font-weight:800;font-size:13px;
+}
+.copy-btn .ic{width:16px;height:16px}
+.card-fields{display:grid;gap:13px;margin-top:14px}
+.card-fields .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+
+/* History */
+.search-box{position:relative;margin-bottom:13px}
+.search-box .ic{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--muted)}
+.search-box input{padding-left:45px}
+.filter-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.filter-chip{
+  min-height:40px;padding:8px 15px;border-radius:999px;border:1.5px solid var(--line);
+  background:var(--surface);font-weight:700;font-size:13.5px;color:var(--muted);
+}
+.filter-chip.selected{background:var(--teal);border-color:var(--teal);color:#fff}
+.day-label{font-size:12.5px;font-weight:800;color:var(--muted);margin:18px 2px 8px}
+.history-wrap{max-width:760px;margin:0 auto}
+
+/* Referrals */
+.ref-hero{
+  border-radius:22px;padding:24px;color:#eaf6f5;box-shadow:var(--shadow);
+  background:linear-gradient(140deg,#0d3d57,#0a2e42 55%,#0b6b66 130%);
+}
+.ref-hero h3{font-size:20px;font-weight:850}
+.ref-hero p{color:#b9d8d6;margin-top:7px;max-width:36em}
+.ref-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px}
+.ref-stat{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:15px;padding:13px;text-align:center}
+.ref-stat .num{font-size:19px;font-weight:900}
+.ref-stat .lbl{font-size:11.5px;color:#b9d8d6;margin-top:2px}
+.ref-card{padding:20px;margin-top:16px}
+.ref-link-row{
+  display:flex;gap:9px;align-items:center;background:var(--surface2);border:1px dashed var(--line);
+  border-radius:14px;padding:8px 8px 8px 15px;margin-top:12px;
+}
+.ref-link-row code{flex:1;font-size:12.5px;font-weight:700;word-break:break-all;font-family:inherit;min-width:0}
+.progress-track{height:12px;border-radius:999px;background:var(--surface2);border:1px solid var(--line);overflow:hidden;margin-top:12px}
+.progress-fill{height:100%;border-radius:999px;background:linear-gradient(90deg,var(--teal2),var(--teal));transition:width .4s ease}
+.ref-how{display:grid;gap:13px;margin-top:16px}
+.ref-how li{display:flex;gap:11px;align-items:flex-start;list-style:none}
+.ref-how ul{margin:0;padding:0;display:grid;gap:13px}
+.ref-how .n{
+  width:27px;height:27px;border-radius:50%;background:var(--teal-soft);color:var(--teal);
+  display:grid;place-items:center;font-weight:900;font-size:13px;flex:none;
+}
+.ref-wrap{max-width:760px;margin:0 auto}
+
+/* Profile */
+.profile-wrap{max-width:760px;margin:0 auto}
+.profile-head{padding:20px;display:flex;gap:15px;align-items:center}
+.profile-head .avatar{width:58px;height:58px;font-size:19px}
+.profile-head h3{font-size:18px;font-weight:850}
+.menu-list{margin-top:16px;overflow:hidden}
+.menu-row{
+  width:100%;display:flex;align-items:center;gap:13px;padding:15px 16px;text-align:left;min-height:64px;
+  text-decoration:none;color:var(--ink);
+}
+.menu-row + .menu-row{border-top:1px solid var(--line)}
+.menu-row .tic{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;flex:none}
+.menu-row .mid{flex:1;min-width:0}
+.menu-row .title{font-weight:700;font-size:14.5px}
+.menu-row .sub{color:var(--muted);font-size:12.5px}
+.menu-row .chev{color:var(--muted)}
+.menu-row.danger .title{color:var(--red)}
+
+/* Admin */
+.admin-banner{
+  display:flex;gap:11px;align-items:flex-start;background:var(--navy);color:#dceef2;border-radius:16px;
+  padding:15px 16px;margin-bottom:16px;
+}
+.admin-banner .ic{color:#3fd3c6;margin-top:1px}
+.admin-banner b{color:#fff}
+.stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(min-width:900px){.stat-grid{grid-template-columns:repeat(4,1fr)}}
+.stat-card{padding:17px}
+.stat-card .lbl{font-size:12.5px;color:var(--muted);font-weight:700;display:flex;align-items:center;gap:7px}
+.stat-card .lbl .ic{width:17px;height:17px;color:var(--teal)}
+.stat-card .num{font-size:23px;font-weight:900;margin-top:6px}
+.stat-card .delta{font-size:12px;color:var(--green);font-weight:700;margin-top:2px}
+.admin-grid{display:grid;gap:16px;margin-top:16px}
+@media(min-width:1024px){.admin-grid{grid-template-columns:1.1fr .9fr;align-items:start}}
+.admin-card{padding:19px}
+.admin-card h3{font-size:16px;font-weight:800}
+.admin-card .card-sub{color:var(--muted);font-size:13px;margin-top:3px}
+.user-row{display:flex;align-items:center;gap:12px;padding:13px 0}
+.user-row + .user-row{border-top:1px solid var(--line)}
+.user-row .avatar{width:42px;height:42px;font-size:13px}
+.user-row .mid{flex:1;min-width:0}
+.user-row .name{font-weight:700;font-size:14.5px}
+.user-row .sub{color:var(--muted);font-size:12.5px}
+.pill{display:inline-block;font-size:11px;font-weight:800;padding:3px 9px;border-radius:999px}
+.pill.active{background:var(--green-soft);color:var(--green)}
+.pill.blocked{background:var(--red-soft);color:var(--red)}
+.block-btn{
+  min-height:40px;padding:8px 13px;border-radius:11px;font-weight:800;font-size:13px;flex:none;
+  background:var(--red-soft);color:var(--red);
+}
+.block-btn.unblock{background:var(--green-soft);color:var(--green)}
+.adj-form{display:grid;gap:14px;margin-top:15px}
+.price-row{display:flex;align-items:center;gap:12px;padding:10px 0}
+.price-row + .price-row{border-top:1px solid var(--line)}
+.price-row .mid{flex:1}
+.price-row .size{font-weight:800}
+.price-row .validity{color:var(--muted);font-size:12.5px}
+.price-input{display:flex;align-items:center;gap:5px;font-weight:800;color:var(--muted)}
+.price-input input{
+  width:104px;min-height:44px;padding:9px 11px;border-radius:11px;border:1.5px solid var(--line);
+  background:var(--surface);font-size:15px;font-weight:700;text-align:right;
+}
+.price-input input:focus{border-color:var(--teal);outline:none;box-shadow:0 0 0 3px rgba(10,163,154,.22)}
+.announce-admin{display:flex;gap:13px;align-items:flex-start;margin-top:15px}
+.announce-admin .mid{flex:1}
+
+/* Sheets / modal */
+.overlay{
+  position:fixed;inset:0;z-index:80;background:rgba(6,26,38,.55);display:none;
+  align-items:flex-end;justify-content:center;padding:0;
+}
+.overlay.on{display:flex}
+.sheet{
+  background:var(--surface);width:100%;max-width:560px;max-height:calc(100dvh - 28px);overflow-y:auto;
+  border-radius:24px 24px 0 0;padding:14px 20px calc(20px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  animation:sheetin .26s ease;box-shadow:var(--shadow);
+}
+@keyframes sheetin{from{transform:translateY(34px);opacity:.4}to{transform:none;opacity:1}}
+@media(min-width:640px){
+  .overlay{align-items:center;padding:22px}
+  .sheet{border-radius:24px;padding-bottom:22px}
+}
+.sheet-grab{width:44px;height:5px;border-radius:999px;background:var(--line);margin:0 auto 15px}
+.sheet h3{font-size:18px;font-weight:850}
+.sheet .sheet-sub{color:var(--muted);font-size:13.5px;margin-top:4px}
+.sheet-actions{display:grid;gap:10px;margin-top:20px}
+.receipt-head{text-align:center;padding:6px 0 4px}
+.receipt-check{
+  width:66px;height:66px;border-radius:50%;margin:0 auto 13px;display:grid;place-items:center;
+  background:var(--green-soft);color:var(--green);
+}
+.receipt-check .ic{width:33px;height:33px;stroke-width:2.4}
+.receipt-amt{font-size:31px;font-weight:900;margin-top:3px}
+.receipt-rows{margin-top:16px;border-top:1px dashed var(--line)}
+.receipt-row{display:flex;justify-content:space-between;gap:18px;padding:10px 0;border-bottom:1px dashed var(--line);font-size:14.5px}
+.receipt-row .k{color:var(--muted);flex:none}
+.receipt-row .v{font-weight:700;text-align:right;word-break:break-word}
+.receipt-row .v .copy-btn{margin-left:8px;vertical-align:middle}
+.token-box{
+  background:var(--teal-soft);border-radius:15px;padding:15px;margin-top:16px;text-align:center;
+}
+.token-box .lbl{font-size:12px;font-weight:800;color:var(--teal);letter-spacing:.05em}
+.token-num{font-size:21px;font-weight:900;letter-spacing:.08em;margin:5px 0 10px;word-break:break-all}
+.error-box{
+  display:flex;gap:10px;align-items:flex-start;background:var(--red-soft);border-radius:14px;
+  padding:13px 14px;margin-top:16px;font-size:14px;
+}
+.error-box .ic{color:var(--red);margin-top:1px}
+.pin-dots{display:flex;gap:14px;justify-content:center;margin:24px 0 8px}
+.pin-dot{width:16px;height:16px;border-radius:50%;border:2px solid var(--line);transition:background .12s,border-color .12s}
+.pin-dot.filled{background:var(--teal);border-color:var(--teal)}
+.pin-pad{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:300px;margin:16px auto 4px}
+.pin-key{
+  min-height:62px;border-radius:16px;font-size:23px;font-weight:800;display:grid;place-items:center;
+  background:var(--surface2);border:1px solid var(--line);
+}
+.pin-key:active{background:var(--teal-soft);color:var(--teal)}
+.pin-key.ghost{background:none;border:none;font-size:14px;font-weight:700;color:var(--muted)}
+.processing{
+  position:fixed;inset:0;z-index:90;background:rgba(6,26,38,.6);display:none;
+  align-items:center;justify-content:center;padding:22px;
+}
+.processing.on{display:flex}
+.processing-card{
+  background:var(--surface);border-radius:22px;padding:32px 28px;text-align:center;max-width:320px;width:100%;
+  box-shadow:var(--shadow);
+}
+.spinner{
+  width:52px;height:52px;border-radius:50%;margin:0 auto 16px;
+  border:5px solid var(--teal-soft);border-top-color:var(--teal);animation:spin .8s linear infinite;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+.toast{
+  position:fixed;left:50%;bottom:calc(96px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  transform:translate(-50%,16px);z-index:100;background:var(--navy);color:#eaf6f5;
+  padding:13px 18px;border-radius:14px;font-weight:700;font-size:14px;box-shadow:var(--shadow);
+  opacity:0;pointer-events:none;transition:opacity .22s,transform .22s;max-width:calc(100vw - 36px);text-align:center;
+}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms !important;transition-duration:.01ms !important}
+  .spinner{animation-duration:1.6s !important}
+}
+</style>
+</head>
+<body>
+<!-- Inline SVG icon set (no emoji, no external assets) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/></symbol>
+  <symbol id="i-history" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></symbol>
+  <symbol id="i-wallet" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18"/><circle cx="16.6" cy="14.8" r="1.15" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5"/><path d="M16 4.9a3.5 3.5 0 0 1 0 6.2"/><path d="M18.4 14.7c1.7.8 2.8 2.5 2.8 5.3"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c1.2-3.6 4-5.5 7.5-5.5s6.3 1.9 7.5 5.5"/></symbol>
+  <symbol id="i-data" viewBox="0 0 24 24"><path d="M2.5 9a15 15 0 0 1 19 0"/><path d="M5.6 12.6a10.4 10.4 0 0 1 12.8 0"/><path d="M8.7 16.1a5.8 5.8 0 0 1 6.6 0"/><circle cx="12" cy="19.3" r="1.2" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a12.5 12.5 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16.5 16.5 0 0 1 3 6a2 2 0 0 1 2-2z"/></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2.5 4.5 13.5H11L9.5 21.5 19.5 10H13L13 2.5z"/></symbol>
+  <symbol id="i-tv" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="12" rx="2.5"/><path d="M9 21h6"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-eye-off" viewBox="0 0 24 24"><path d="M4 4l16 16"/><path d="M10.6 6.1A9.6 9.6 0 0 1 12 6c6 0 9.5 6 9.5 6a17.4 17.4 0 0 1-3.3 3.7M6.6 8A16.8 16.8 0 0 0 2.5 12S6 18 12 18c1.5 0 2.9-.4 4.1-1"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16v-5a6 6 0 0 1 12 0v5l1.6 3.2H4.4L6 16z"/><path d="M10 21a2.2 2.2 0 0 0 4 0"/></symbol>
+  <symbol id="i-chev-r" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+  <symbol id="i-chev-l" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h7a2 2 0 0 1 2 2v1"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m4.5 12.5 5 5 10-11"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20.5 20.5-4.8-4.8"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7 2.5V11c0 4.8-3 8.2-7 10-4-1.8-7-5.2-7-10V5.5L12 3z"/><path d="m9 11.5 2 2 4-4.5"/></symbol>
+  <symbol id="i-gift" viewBox="0 0 24 24"><path d="M4 11h16v3H4z"/><path d="M6 14v7h12v-7"/><path d="M12 11v10"/><path d="M12 11a3 3 0 1 1 3-3c0 2-3 3-3 3zm0 0a3 3 0 1 0-3-3c0 2 3 3 3 3z"/></symbol>
+  <symbol id="i-message" viewBox="0 0 24 24"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4h13A1.5 1.5 0 0 1 20 5.5v9A1.5 1.5 0 0 1 18.5 16H9l-5 4.2V5.5z"/><circle cx="8.5" cy="10.5" r="1" fill="currentColor" stroke="none"/><circle cx="12.5" cy="10.5" r="1" fill="currentColor" stroke="none"/><circle cx="16.5" cy="10.5" r="1" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9.5" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M5 20v-6M11 20V5.5M17 20v-9"/><path d="M3 20.5h18"/></symbol>
+  <symbol id="i-ban" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></symbol>
+  <symbol id="i-card" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3 10h18"/></symbol>
+  <symbol id="i-bank" viewBox="0 0 24 24"><path d="M3 9.5 12 4l9 5.5"/><path d="M5.5 10v7.5M10 10v7.5M14.5 10v7.5M19 10v7.5"/><path d="M3 20.5h18"/></symbol>
+  <symbol id="i-mega" viewBox="0 0 24 24"><path d="M4 10v4l11 5V5L4 10z"/><path d="M15 8.5a4.5 4.5 0 0 1 0 7"/><path d="M7 14.5V19a1.5 1.5 0 0 0 3 0v-3.4"/></symbol>
+  <symbol id="i-backspace" viewBox="0 0 24 24"><path d="M9.5 5H20v14H9.5l-6-7 6-7z"/><path d="m12.5 9.5 4.5 5m0-5-4.5 5"/></symbol>
+  <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 7h8M18 7h2M4 12h3M13 12h7M4 17h11M20 17h0"/><circle cx="15" cy="7" r="2.2"/><circle cx="10" cy="12" r="2.2"/><circle cx="18" cy="17" r="2.2"/></symbol>
+  <symbol id="i-logout" viewBox="0 0 24 24"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3"/><path d="m10 8-4 4 4 4"/><path d="M6 12h11"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 3.5V8h-4.5"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 4 2.8 20h18.4L12 4z"/><path d="M12 10v4.5"/><circle cx="12" cy="17.3" r="1" fill="currentColor" stroke="none"/></symbol>
+</svg>
+
+<!-- ===================== SIGN IN ===================== -->
+<section id="signin">
+  <div class="signin-wrap">
+    <div class="signin-hero">
+      <div class="brand-row">
+        <div class="brand-mark" aria-hidden="true">ST</div>
+        <div>
+          <div class="brand-name">SwiftTop</div>
+          <div class="small" style="color:#b9d8d6">VTU &amp; bills payment</div>
+        </div>
+        <span style="flex:1"></span>
+        <span class="demo-badge">DEMO · FAKE DATA</span>
+      </div>
+      <h1>Run your data &amp; bills business from one dashboard.</h1>
+      <p class="sub">SwiftTop is a ready-made VTU script. Rename it to your own brand, set your prices, and start selling.</p>
+      <ul class="hero-points">
+        <li><svg class="ic"><use href="#i-check"/></svg><span>Data, airtime, electricity &amp; cable TV in seconds</span></li>
+        <li><svg class="ic"><use href="#i-check"/></svg><span>Wallet funding, PIN security &amp; instant receipts</span></li>
+        <li><svg class="ic"><use href="#i-check"/></svg><span>Admin panel, referrals, announcements &amp; price control</span></li>
+      </ul>
+    </div>
+    <div class="signin-panel">
+      <div class="signin-card">
+        <h2>Welcome back</h2>
+        <p class="muted" style="margin-top:5px">This is a live demo with a sample account. Tap once to enter and try every flow.</p>
+        <form class="signin-form" id="signinForm">
+          <div class="field">
+            <label for="demoEmail">Email address</label>
+            <input class="input" id="demoEmail" type="email" value="adaeze@demo.example" autocomplete="off" />
+          </div>
+          <div class="field">
+            <label for="demoPassword">Password</label>
+            <input class="input" id="demoPassword" type="password" value="demo-password" autocomplete="off" />
+          </div>
+          <button class="btn btn-primary btn-block" type="submit">Enter demo
+            <svg class="ic sm"><use href="#i-chev-r"/></svg>
+          </button>
+        </form>
+        <div class="signin-note">
+          <svg class="ic"><use href="#i-shield"/></svg>
+          <span><b>Demo only.</b> Every name, balance and number here is fake. Nothing is charged and no real transaction happens.</span>
+        </div>
+        <p class="credit">Developed by Engr Mahmod</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== APP ===================== -->
+<div id="app">
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-mark sm" aria-hidden="true">ST</div>
+      <span class="brand-name">SwiftTop</span>
+      <span class="demo-badge">DEMO</span>
+      <span class="spacer"></span>
+      <button class="icon-btn" data-act="bell" aria-label="Notifications">
+        <svg class="ic"><use href="#i-bell"/></svg><span class="dot" id="bellDot"></span>
+      </button>
+      <button class="avatar" data-act="nav" data-page="profile" aria-label="Open profile">AO</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===== HOME ===== -->
+    <section class="page" id="page-home">
+      <div class="greeting">
+        <h2 id="greetingText">Hello, Adaeze</h2>
+        <p>What would you like to do today?</p>
+      </div>
+      <div class="announce" id="announceBanner">
+        <svg class="ic"><use href="#i-mega"/></svg>
+        <p id="announceText"></p>
+        <button class="x" data-act="dismiss-announce" aria-label="Dismiss announcement">
+          <svg class="ic sm"><use href="#i-x"/></svg>
+        </button>
+      </div>
+
+      <div class="home-grid">
+        <div>
+          <div class="wallet-card">
+            <div class="wallet-top">
+              <span>Wallet balance</span>
+              <button class="eye-btn" data-act="toggle-balance" aria-label="Hide or show balance" id="eyeBtn">
+                <svg class="ic"><use href="#i-eye"/></svg>
+              </button>
+            </div>
+            <div class="wallet-balance" id="walletBalance">₦0</div>
+            <div class="wallet-acct">Demo funding account ···· 6789 · Demo Bank</div>
+            <div class="wallet-actions">
+              <button class="btn btn-white" data-act="nav" data-page="fund">
+                <svg class="ic sm"><use href="#i-plus"/></svg> Fund Wallet
+              </button>
+              <button class="btn btn-outline-w" data-act="nav" data-page="history">
+                <svg class="ic sm"><use href="#i-history"/></svg> History
+              </button>
+            </div>
+          </div>
+
+          <div class="tiles" id="serviceTiles"></div>
+        </div>
+
+        <div>
+          <div class="section-head">
+            <h3>Popular data plans</h3>
+            <button class="link-btn" data-act="open-service" data-service="data">See all
+              <svg class="ic sm"><use href="#i-chev-r"/></svg></button>
+          </div>
+          <div class="popular-grid" id="popularGrid"></div>
+
+          <div class="section-head">
+            <h3>Recent activity</h3>
+            <button class="link-btn" data-act="nav" data-page="history">See all
+              <svg class="ic sm"><use href="#i-chev-r"/></svg></button>
+          </div>
+          <div class="txn-list" id="recentList"></div>
+        </div>
+      </div>
+      <p class="credit">SwiftTop is a demo brand — rename it to yours.<br/>Developed by Engr Mahmod</p>
+    </section>
+
+    <!-- ===== BUY ===== -->
+    <section class="page" id="page-buy">
+      <div class="buy-wrap">
+        <div class="page-head">
+          <button class="back-btn" data-act="nav" data-page="home" aria-label="Back to home">
+            <svg class="ic"><use href="#i-chev-l"/></svg></button>
+          <div>
+            <h2 id="buyTitle">Buy Data</h2>
+            <div class="sub" id="buySub">Delivered instantly after payment</div>
+          </div>
+        </div>
+        <div id="buyBody"></div>
+      </div>
+    </section>
+
+    <!-- ===== FUND ===== -->
+    <section class="page" id="page-fund">
+      <div class="page-head" style="max-width:760px;margin-left:auto;margin-right:auto">
+        <button class="back-btn" data-act="nav" data-page="home" aria-label="Back to home">
+          <svg class="ic"><use href="#i-chev-l"/></svg></button>
+        <div>
+          <h2>Fund Wallet</h2>
+          <div class="sub">Current balance: <b id="fundBalance">₦0</b></div>
+        </div>
+      </div>
+      <div class="fund-wrap">
+        <div class="card fund-card">
+          <h3><svg class="ic"><use href="#i-bank"/></svg> Bank transfer</h3>
+          <p class="muted small" style="margin-top:6px">Your permanent funding account. Transfer any amount and your wallet is credited automatically.</p>
+          <div class="acct-box">
+            <div class="tiny muted" style="font-weight:800;letter-spacing:.05em">DEMO BANK · DEMO ACCOUNT</div>
+            <div class="acct-num"><span>0123 456 789</span>
+              <button class="copy-btn" data-act="copy" data-copy="0123456789">
+                <svg class="ic"><use href="#i-copy"/></svg> Copy</button>
+            </div>
+            <div class="small muted" style="margin-top:4px">Account name: <b style="color:var(--ink)">SWIFTTOP DEMO / ADAEZE OKAFOR</b></div>
+          </div>
+          <div class="field" style="margin-top:16px">
+            <label for="transferAmount">Try it: transfer amount (₦)</label>
+            <input class="input" id="transferAmount" type="number" inputmode="numeric" min="100" step="100" value="5000" />
+          </div>
+          <button class="btn btn-primary btn-block" style="margin-top:14px" data-act="fund-transfer">
+            Simulate transfer received</button>
+          <p class="hint small muted" style="margin-top:9px;text-align:center">In the live script this credits automatically when the transfer lands.</p>
+        </div>
+
+        <div class="card fund-card">
+          <h3><svg class="ic"><use href="#i-card"/></svg> Debit card</h3>
+          <p class="muted small" style="margin-top:6px">Pay with a card instead. Demo card details are pre-filled — never enter a real card here.</p>
+          <div class="card-fields">
+            <div class="field">
+              <label for="cardAmount">Amount (₦)</label>
+              <input class="input" id="cardAmount" type="number" inputmode="numeric" min="100" step="100" value="2000" />
+            </div>
+            <div class="field">
+              <label for="cardNumber">Card number (demo)</label>
+              <input class="input" id="cardNumber" type="text" inputmode="numeric" value="4242 4242 4242 4242" autocomplete="off" />
+            </div>
+            <div class="row2">
+              <div class="field">
+                <label for="cardExpiry">Expiry</label>
+                <input class="input" id="cardExpiry" type="text" value="12/28" autocomplete="off" />
+              </div>
+              <div class="field">
+                <label for="cardCvv">CVV</label>
+                <input class="input" id="cardCvv" type="text" inputmode="numeric" value="123" autocomplete="off" />
+              </div>
+            </div>
+          </div>
+          <button class="btn btn-navy btn-block" style="margin-top:16px" data-act="fund-card">
+            <svg class="ic sm"><use href="#i-lock"/></svg> Pay with card</button>
+          <p class="small muted" style="margin-top:9px;text-align:center">No fee in this demo.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== HISTORY ===== -->
+    <section class="page" id="page-history">
+      <div class="history-wrap">
+        <div class="page-head">
+          <button class="back-btn" data-act="nav" data-page="home" aria-label="Back to home">
+            <svg class="ic"><use href="#i-chev-l"/></svg></button>
+          <div>
+            <h2>History</h2>
+            <div class="sub">Tap any transaction to see its receipt</div>
+          </div>
+        </div>
+        <div class="search-box">
+          <svg class="ic"><use href="#i-search"/></svg>
+          <input class="input" id="historySearch" type="search" placeholder="Search service, amount, number or reference" aria-label="Search history" />
+        </div>
+        <div class="filter-row" id="historyFilters"></div>
+        <div id="historyList"></div>
+      </div>
+    </section>
+
+    <!-- ===== REFERRALS ===== -->
+    <section class="page" id="page-referrals">
+      <div class="ref-wrap">
+        <div class="page-head">
+          <button class="back-btn" data-act="nav" data-page="home" aria-label="Back to home">
+            <svg class="ic"><use href="#i-chev-l"/></svg></button>
+          <div>
+            <h2>Referrals</h2>
+            <div class="sub">Earn when your friends join and buy</div>
+          </div>
+        </div>
+        <div class="ref-hero">
+          <h3>Invite friends, earn ₦200 each</h3>
+          <p>Share your link. When a friend signs up and makes their first purchase, ₦200 lands in your wallet. Reach 15 referrals for a ₦1,000 bonus.</p>
+          <div class="ref-stats">
+            <div class="ref-stat"><div class="num" id="refCount">13</div><div class="lbl">Referrals</div></div>
+            <div class="ref-stat"><div class="num" id="refEarned">₦2,600</div><div class="lbl">Total earned</div></div>
+            <div class="ref-stat"><div class="num">₦200</div><div class="lbl">Per referral</div></div>
+          </div>
+        </div>
+        <div class="card ref-card">
+          <h3 style="font-size:16px;font-weight:800">Your referral link</h3>
+          <div class="ref-link-row">
+            <code>demo.swifttop.example/r/adaeze</code>
+            <button class="copy-btn" data-act="copy" data-copy="https://demo.swifttop.example/r/adaeze">
+              <svg class="ic"><use href="#i-copy"/></svg> Copy</button>
+          </div>
+          <div class="ref-link-row">
+            <code>Code: ADAEZE2026</code>
+            <button class="copy-btn" data-act="copy" data-copy="ADAEZE2026">
+              <svg class="ic"><use href="#i-copy"/></svg> Copy</button>
+          </div>
+          <div style="margin-top:20px">
+            <div style="display:flex;justify-content:space-between;gap:12px">
+              <b class="small">Progress to ₦1,000 bonus</b>
+              <span class="small muted" id="refProgressText">13 of 15 referrals</span>
+            </div>
+            <div class="progress-track"><div class="progress-fill" id="refProgressFill" style="width:87%"></div></div>
+            <p class="small muted" style="margin-top:8px">Just 2 more verified referrals to unlock the bonus.</p>
+          </div>
+          <div class="ref-how">
+            <ul>
+              <li><span class="n">1</span><span><b>Share your link</b> with friends on WhatsApp, TikTok or anywhere.</span></li>
+              <li><span class="n">2</span><span><b>They sign up</b> and fund their wallet.</span></li>
+              <li><span class="n">3</span><span><b>You earn ₦200</b> after their first purchase — straight to your wallet.</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== PROFILE ===== -->
+    <section class="page" id="page-profile">
+      <div class="profile-wrap">
+        <div class="page-head">
+          <button class="back-btn" data-act="nav" data-page="home" aria-label="Back to home">
+            <svg class="ic"><use href="#i-chev-l"/></svg></button>
+          <div><h2>Profile</h2><div class="sub">Account and settings (demo)</div></div>
+        </div>
+        <div class="card profile-head">
+          <div class="avatar">AO</div>
+          <div style="flex:1;min-width:0">
+            <h3>Adaeze Okafor</h3>
+            <div class="muted small">adaeze@demo.example</div>
+            <div class="muted small">0803 000 0000 · Demo account</div>
+          </div>
+          <span class="demo-badge">DEMO</span>
+        </div>
+
+        <div class="card menu-list">
+          <button class="menu-row" data-act="nav" data-page="admin">
+            <span class="tic tint-navy"><svg class="ic"><use href="#i-chart"/></svg></span>
+            <span class="mid"><span class="title">Admin demo</span><br/>
+            <span class="sub">Stats, users, prices &amp; announcements</span></span>
+            <svg class="ic chev"><use href="#i-chev-r"/></svg>
+          </button>
+          <button class="menu-row" data-act="nav" data-page="referrals">
+            <span class="tic tint-green"><svg class="ic"><use href="#i-gift"/></svg></span>
+            <span class="mid"><span class="title">Referrals</span><br/>
+            <span class="sub">13 referrals · ₦2,600 earned</span></span>
+            <svg class="ic chev"><use href="#i-chev-r"/></svg>
+          </button>
+          <!-- PLACEHOLDER WhatsApp link: replace the number in this href with the seller's real WhatsApp number before publishing. The number is never displayed as text. -->
+          <a class="menu-row" href="https://wa.me/2349066666633?text=Hello%2C%20I%20need%20help%20with%20SwiftTop" target="_blank" rel="noopener">
+            <span class="tic tint-teal"><svg class="ic"><use href="#i-message"/></svg></span>
+            <span class="mid"><span class="title">WhatsApp support</span><br/>
+            <span class="sub">Chat with support (placeholder link in demo)</span></span>
+            <svg class="ic chev"><use href="#i-chev-r"/></svg>
+          </a>
+        </div>
+
+        <div class="card menu-list">
+          <div class="menu-row">
+            <span class="tic tint-sky"><svg class="ic"><use href="#i-bell"/></svg></span>
+            <span class="mid"><span class="title">Notifications</span><br/>
+            <span class="sub">Receipts and announcements</span></span>
+            <label class="switch"><input type="checkbox" id="notifToggle" checked aria-label="Notifications" /><span class="track"></span></label>
+          </div>
+          <div class="menu-row">
+            <span class="tic tint-slate"><svg class="ic"><use href="#i-shield"/></svg></span>
+            <span class="mid"><span class="title">Biometric sign-in</span><br/>
+            <span class="sub">Fingerprint or face unlock</span></span>
+            <label class="switch"><input type="checkbox" id="bioToggle" aria-label="Biometric sign-in" /><span class="track"></span></label>
+          </div>
+          <button class="menu-row" data-act="pin-info">
+            <span class="tic tint-amber"><svg class="ic"><use href="#i-lock"/></svg></span>
+            <span class="mid"><span class="title">Transaction PIN</span><br/>
+            <span class="sub">In this demo, any 4 digits work</span></span>
+            <svg class="ic chev"><use href="#i-chev-r"/></svg>
+          </button>
+          <button class="menu-row" data-act="reset-demo">
+            <span class="tic tint-coral"><svg class="ic"><use href="#i-refresh"/></svg></span>
+            <span class="mid"><span class="title">Reset demo data</span><br/>
+            <span class="sub">Restore balance, history and prices</span></span>
+            <svg class="ic chev"><use href="#i-chev-r"/></svg>
+          </button>
+          <button class="menu-row danger" data-act="signout">
+            <span class="tic tint-rose"><svg class="ic"><use href="#i-logout"/></svg></span>
+            <span class="mid"><span class="title">Sign out</span><br/>
+            <span class="sub">Back to the demo sign-in screen</span></span>
+          </button>
+        </div>
+        <p class="credit">Developed by Engr Mahmod</p>
+      </div>
+    </section>
+
+    <!-- ===== ADMIN ===== -->
+    <section class="page" id="page-admin">
+      <div class="page-head">
+        <button class="back-btn" data-act="nav" data-page="profile" aria-label="Back to profile">
+          <svg class="ic"><use href="#i-chev-l"/></svg></button>
+        <div>
+          <h2>Admin demo</h2>
+          <div class="sub">Everything here works — try it, then check the customer view</div>
+        </div>
+        <span style="flex:1"></span>
+        <span class="demo-badge">DEMO · FAKE DATA</span>
+      </div>
+      <div class="admin-banner">
+        <svg class="ic"><use href="#i-shield"/></svg>
+        <p><b>Owner controls.</b> Block a user, adjust a wallet with PIN, switch the announcement, or change a plan price — then open Buy Data and see your price live.</p>
+      </div>
+      <div class="stat-grid" id="adminStats"></div>
+      <div class="admin-grid">
+        <div style="display:grid;gap:16px">
+          <div class="card admin-card">
+            <h3>Users</h3>
+            <p class="card-sub">Sample users. Blocked users cannot sign in or buy.</p>
+            <div id="adminUsers" style="margin-top:8px"></div>
+          </div>
+          <div class="card admin-card">
+            <h3>Wallet adjustment</h3>
+            <p class="card-sub">Credit or debit any user. Protected by admin PIN — any 4 digits in this demo.</p>
+            <div class="adj-form">
+              <div class="field">
+                <label for="adjUser">User</label>
+                <select class="input" id="adjUser"></select>
+              </div>
+              <div class="seg" id="adjTypeSeg">
+                <button type="button" data-act="adj-type" data-type="credit" class="selected">Credit</button>
+                <button type="button" data-act="adj-type" data-type="debit">Debit</button>
+              </div>
+              <div class="field">
+                <label for="adjAmount">Amount (₦)</label>
+                <input class="input" id="adjAmount" type="number" inputmode="numeric" min="1" step="100" value="1000" />
+              </div>
+              <button class="btn btn-primary btn-block" data-act="adj-apply">
+                <svg class="ic sm"><use href="#i-lock"/></svg> Apply with PIN</button>
+            </div>
+          </div>
+        </div>
+        <div style="display:grid;gap:16px">
+          <div class="card admin-card">
+            <h3>Announcement</h3>
+            <p class="card-sub">Shown on every customer's dashboard. Toggle it and watch the home screen.</p>
+            <div class="announce-admin">
+              <div class="mid">
+                <b class="small" id="announceStateLabel">Announcement is ON</b>
+                <div class="small muted">Customers see the banner below their greeting.</div>
+              </div>
+              <label class="switch"><input type="checkbox" id="announceToggle" checked aria-label="Announcement on or off" /><span class="track"></span></label>
+            </div>
+            <div class="field" style="margin-top:16px">
+              <label for="announceInput">Announcement text</label>
+              <textarea class="input" id="announceInput"></textarea>
+            </div>
+            <button class="btn btn-ghost btn-block" style="margin-top:12px" data-act="announce-save">Update announcement</button>
+            <button class="btn btn-primary btn-block" style="margin-top:10px" data-act="nav" data-page="home">View customer dashboard</button>
+          </div>
+          <div class="card admin-card">
+            <h3>Data plan prices</h3>
+            <p class="card-sub">Change a price, save, then open Buy Data — your new price is already there.</p>
+            <div id="adminPrices" style="margin-top:6px"></div>
+            <button class="btn btn-primary btn-block" style="margin-top:14px" data-act="prices-save">Save prices</button>
+          </div>
+        </div>
+      </div>
+      <p class="credit">Developed by Engr Mahmod</p>
+    </section>
+  </main>
+
+  <nav class="bottom-nav" aria-label="Main">
+    <div class="bottom-nav-inner">
+      <button class="nav-btn" data-act="nav" data-page="home" data-nav="home">
+        <svg class="ic"><use href="#i-home"/></svg>Home</button>
+      <button class="nav-btn" data-act="nav" data-page="history" data-nav="history">
+        <svg class="ic"><use href="#i-history"/></svg>History</button>
+      <button class="nav-btn nav-fund" data-act="nav" data-page="fund" data-nav="fund" aria-label="Fund wallet">
+        <span class="fab"><svg class="ic"><use href="#i-wallet"/></svg></span>Fund</button>
+      <button class="nav-btn" data-act="nav" data-page="referrals" data-nav="referrals">
+        <svg class="ic"><use href="#i-users"/></svg>Referrals</button>
+      <button class="nav-btn" data-act="nav" data-page="profile" data-nav="profile">
+        <svg class="ic"><use href="#i-user"/></svg>Profile</button>
+    </div>
+  </nav>
+</div>
+
+<!-- Sheet, processing, toast -->
+<div class="overlay" id="overlay" role="dialog" aria-modal="true">
+  <div class="sheet" id="sheet"></div>
+</div>
+<div class="processing" id="processing" aria-live="polite">
+  <div class="processing-card">
+    <div class="spinner"></div>
+    <b id="processingText">Processing…</b>
+    <p class="muted small" style="margin-top:5px">Please wait a moment</p>
+  </div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+"use strict";
+/* SwiftTop VTU demo — fully simulated in the browser. All data is fake.
+   PLACEHOLDER WhatsApp link: search this file for "wa.me/2349066666633"
+   and replace with the seller's real number before publishing. */
+var $ = function(s, r){ return (r||document).querySelector(s); };
+var $$ = function(s, r){ return Array.prototype.slice.call((r||document).querySelectorAll(s)); };
+function icon(name, cls){ return '<svg class="ic '+(cls||'')+'" aria-hidden="true"><use href="#i-'+name+'"/></svg>'; }
+function money(n){
+  var neg = n < 0; n = Math.abs(Math.round(n));
+  return (neg ? '-₦' : '₦') + n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+}
+function esc(s){ return String(s).replace(/[&<>"']/g, function(c){
+  return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+function digits(s){ return String(s||'').replace(/\D/g,''); }
+function fmtPhone(d){
+  d = digits(d);
+  if (d.length === 11) return d.slice(0,4)+' '+d.slice(4,7)+' '+d.slice(7);
+  return d;
+}
+function makeRef(){
+  var chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', out = '';
+  for (var i=0;i<8;i++) out += chars[Math.floor(Math.random()*chars.length)];
+  return 'ST-' + out;
+}
+function makeToken(){
+  var parts = [];
+  for (var i=0;i<5;i++) parts.push(String(Math.floor(1000+Math.random()*9000)));
+  return parts.join(' ');
+}
+function timeLabel(date){
+  var now = new Date(), diff = now - date, mins = Math.floor(diff/60000);
+  if (mins < 1) return 'Just now';
+  if (mins < 60) return mins + (mins===1?' min ago':' mins ago');
+  var hrs = Math.floor(mins/60);
+  if (hrs < 24 && date.getDate() === now.getDate()) return hrs + (hrs===1?' hr ago':' hrs ago');
+  return date.toLocaleTimeString([], {hour:'numeric', minute:'2-digit'});
+}
+function dayLabel(date){
+  var now = new Date();
+  var start = function(d){ return new Date(d.getFullYear(), d.getMonth(), d.getDate()); };
+  var diff = Math.round((start(now) - start(date)) / 86400000);
+  if (diff === 0) return 'Today';
+  if (diff === 1) return 'Yesterday';
+  return date.toLocaleDateString([], {weekday:'short', day:'numeric', month:'short', year:'numeric'});
+}
+function fullDate(date){
+  return date.toLocaleDateString([], {day:'numeric', month:'short', year:'numeric'}) + ', ' +
+         date.toLocaleTimeString([], {hour:'numeric', minute:'2-digit'});
+}
+function hoursAgo(h){ return new Date(Date.now() - h*3600000); }
+
+/* ---------------- State ---------------- */
+var NETWORKS = ['MTN','Airtel','Glo','9mobile'];
+var DISCOS = ['CityPower','MetroElectric','NorthGrid','RiverVolt'];
+var CABLE_PROVIDERS = ['DStv','GOtv','StarTimes'];
+var CABLE_PLANS = {
+  'DStv':[ {name:'Basic',price:4500},{name:'Family',price:7900},{name:'Premium',price:12900},{name:'Premium Plus',price:18500} ],
+  'GOtv':[ {name:'Basic',price:3200},{name:'Family',price:5500},{name:'Premium',price:8900},{name:'Premium Plus',price:12400} ],
+  'StarTimes':[ {name:'Basic',price:2800},{name:'Family',price:4600},{name:'Premium',price:7200},{name:'Premium Plus',price:9800} ]
+};
+var SERVICES = {
+  data:{title:'Buy Data', sub:'Delivered instantly to any number', icon:'data', tint:'tint-teal',
+        providerLabel:'Network', providers:NETWORKS, recipientLabel:'Phone number',
+        recipientHint:'11-digit number, e.g. 0803 000 0000', demoRecipient:'08030000000', recipientLen:11},
+  airtime:{title:'Buy Airtime', sub:'Instant top-up on all networks', icon:'phone', tint:'tint-sky',
+        providerLabel:'Network', providers:NETWORKS, recipientLabel:'Phone number',
+        recipientHint:'11-digit number, e.g. 0803 000 0000', demoRecipient:'08030000000', recipientLen:11},
+  electricity:{title:'Pay Electricity', sub:'Token delivered instantly for prepaid meters', icon:'bolt', tint:'tint-amber',
+        providerLabel:'Distribution company', providers:DISCOS, recipientLabel:'Meter number',
+        recipientHint:'11-digit meter number', demoRecipient:'04512345678', recipientLen:11},
+  cable:{title:'Cable TV', sub:'Renew your subscription in seconds', icon:'tv', tint:'tint-coral',
+        providerLabel:'Provider', providers:CABLE_PROVIDERS, recipientLabel:'Smartcard / IUC number',
+        recipientHint:'10-digit smartcard number', demoRecipient:'1234567890', recipientLen:10}
+};
+var DEFAULT_PLANS = [
+  {id:'p500', size:'500MB', validity:'30 days', price:180},
+  {id:'p1', size:'1GB', validity:'30 days', price:320},
+  {id:'p2', size:'2GB', validity:'30 days', price:600},
+  {id:'p3', size:'3GB', validity:'30 days', price:900},
+  {id:'p5', size:'5GB', validity:'30 days', price:1450},
+  {id:'p10', size:'10GB', validity:'30 days', price:2800},
+  {id:'p20', size:'20GB', validity:'30 days', price:5400},
+  {id:'p40', size:'40GB', validity:'30 days', price:10500}
+];
+var POPULAR = [
+  {network:'MTN', planId:'p1'}, {network:'Airtel', planId:'p2'},
+  {network:'Glo', planId:'p5'}, {network:'MTN', planId:'p10'}
+];
+var DEFAULT_ANNOUNCEMENT = '<b>Weekend bonus:</b> extra value on selected data plans until Sunday. Fund your wallet and save on every purchase.';
+
+var state;
+function initState(){
+  state = {
+    balance: 18450,
+    balanceHidden: false,
+    announcementOn: true,
+    announcementDismissed: false,
+    announcement: DEFAULT_ANNOUNCEMENT,
+    plans: DEFAULT_PLANS.map(function(p){ return {id:p.id,size:p.size,validity:p.validity,price:p.price}; }),
+    salesToday: 486200,
+    txnsToday: 342,
+    historyFilter: 'All',
+    historyQuery: '',
+    adjType: 'credit',
+    users: [
+      {id:'u1', name:'Adaeze Okafor', phone:'0803 000 0000', balance:18450, blocked:false, you:true},
+      {id:'u2', name:'Tunde Bakare', phone:'0805 000 0001', balance:7250, blocked:false},
+      {id:'u3', name:'Fatima Bello', phone:'0806 000 0002', balance:32100, blocked:false},
+      {id:'u4', name:'Chinedu Eze', phone:'0809 000 0003', balance:940, blocked:false},
+      {id:'u5', name:'Aisha Yusuf', phone:'0810 000 0004', balance:15600, blocked:false},
+      {id:'u6', name:'Segun Adeyemi', phone:'0812 000 0005', balance:0, blocked:true}
+    ],
+    txns: [
+      {ref:'ST-8K2M4QX7', kind:'debit', service:'Data', provider:'MTN', detail:'2GB · 30 days',
+       recipient:'08030000000', amount:600, when:hoursAgo(2), balanceAfter:18450},
+      {ref:'ST-7H9P3LD2', kind:'credit', service:'Wallet Funding', provider:'Bank transfer', detail:'Demo Bank transfer',
+       recipient:'···· 6789', amount:10000, when:hoursAgo(26), balanceAfter:19050},
+      {ref:'ST-5N8R2WQ9', kind:'debit', service:'Electricity', provider:'CityPower', detail:'Prepaid token',
+       recipient:'04512345678', amount:5000, when:hoursAgo(50), balanceAfter:9050, token:'4821 7734 9026 5518 3094'},
+      {ref:'ST-3B6T9MK4', kind:'debit', service:'Airtime', provider:'Airtel', detail:'Airtime top-up',
+       recipient:'08030000000', amount:500, when:hoursAgo(74), balanceAfter:14050},
+      {ref:'ST-9D4F7HS1', kind:'debit', service:'Cable TV', provider:'DStv', detail:'Family · 30 days',
+       recipient:'1234567890', amount:7900, when:hoursAgo(122), balanceAfter:14550},
+      {ref:'ST-2W5C8JN6', kind:'credit', service:'Referral Reward', provider:'Referrals', detail:'2 referrals verified',
+       recipient:'Wallet', amount:400, when:hoursAgo(146), balanceAfter:22450}
+    ]
+  };
+}
+initState();
+
+var buy = { service:'data', provider:'MTN', planId:'p2', cablePlan:1, amount:500, meterType:'Prepaid', recipient:'' };
+var currentPage = 'home';
+var pinCallback = null;
+var pinValue = '';
+var lastPurchase = null;
+
+/* ---------------- Toast / sheet / processing ---------------- */
+var toastTimer = null;
+function toast(msg){
+  var t = $('#toast');
+  t.textContent = msg;
+  t.classList.add('on');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ t.classList.remove('on'); }, 2600);
+}
+function openSheet(html){
+  $('#sheet').innerHTML = '<div class="sheet-grab"></div>' + html;
+  $('#overlay').classList.add('on');
+  $('#sheet').scrollTop = 0;
+}
+function closeSheet(){
+  $('#overlay').classList.remove('on');
+  pinCallback = null; pinValue = '';
+}
+function showProcessing(text){
+  $('#processingText').textContent = text || 'Processing…';
+  $('#processing').classList.add('on');
+}
+function hideProcessing(){ $('#processing').classList.remove('on'); }
+
+function copyText(text, label){
+  function done(){ toast((label || 'Copied') + ' — ' + text); }
+  if (navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(done, function(){ fallback(); });
+  } else fallback();
+  function fallback(){
+    var ta = document.createElement('textarea');
+    ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); done(); }
+    catch(e){ toast(text); }
+    document.body.removeChild(ta);
+  }
+}
+
+/* ---------------- Navigation ---------------- */
+function showPage(page){
+  currentPage = page;
+  $$('.page').forEach(function(p){ p.classList.toggle('on', p.id === 'page-' + page); });
+  $$('.nav-btn').forEach(function(b){
+    var nav = b.getAttribute('data-nav');
+    var active = nav === page ||
+      (page === 'buy' && nav === 'home') ||
+      (page === 'admin' && nav === 'profile');
+    b.classList.toggle('active', active);
+  });
+  window.scrollTo(0, 0);
+  if (page === 'home'){ renderHome(); }
+  if (page === 'history'){ renderHistory(); }
+  if (page === 'admin'){ renderAdmin(); }
+  if (page === 'fund'){ $('#fundBalance').textContent = money(state.balance); }
+}
+
+/* ---------------- Home ---------------- */
+function netBadge(name){
+  var cls = NETWORKS.indexOf(name) >= 0 ? 'net-' + name : 'net-generic';
+  var letter = name === '9mobile' ? '9' : name.charAt(0);
+  return '<span class="net-badge ' + cls + '" aria-hidden="true">' + esc(letter) + '</span>';
+}
+function planById(id){
+  for (var i=0;i<state.plans.length;i++) if (state.plans[i].id === id) return state.plans[i];
+  return state.plans[0];
+}
+function renderTiles(){
+  var tiles = [
+    {service:'data', label:'Data', sub:'All networks', icon:'data', tint:'tint-teal'},
+    {service:'airtime', label:'Airtime', sub:'Instant top-up', icon:'phone', tint:'tint-sky'},
+    {service:'electricity', label:'Electricity', sub:'Prepaid token', icon:'bolt', tint:'tint-amber'},
+    {service:'cable', label:'Cable TV', sub:'DStv · GOtv', icon:'tv', tint:'tint-coral'},
+    {page:'referrals', label:'Referrals', sub:'Earn ₦200', icon:'gift', tint:'tint-green'},
+    {page:'history', label:'History', sub:'Receipts', icon:'history', tint:'tint-slate'},
+    {page:'admin', label:'Admin Demo', sub:'Owner view', icon:'chart', tint:'tint-navy'}
+  ];
+  var html = tiles.map(function(t){
+    var act = t.service ? 'data-act="open-service" data-service="'+t.service+'"'
+                        : 'data-act="nav" data-page="'+t.page+'"';
+    return '<button class="tile" ' + act + '>' +
+      '<span class="tic ' + t.tint + '">' + icon(t.icon, 'lg') + '</span>' +
+      '<span class="tlabel">' + t.label + '</span><span class="tsub">' + t.sub + '</span></button>';
+  }).join('');
+  /* PLACEHOLDER WhatsApp link — replace number before publishing; never shown as text. */
+  html += '<a class="tile" href="https://wa.me/2349066666633?text=Hello%2C%20I%20need%20help%20with%20SwiftTop" target="_blank" rel="noopener">' +
+    '<span class="tic tint-teal">' + icon('message','lg') + '</span>' +
+    '<span class="tlabel">WhatsApp</span><span class="tsub">Support</span></a>';
+  $('#serviceTiles').innerHTML = html;
+}
+function renderPopular(){
+  $('#popularGrid').innerHTML = POPULAR.map(function(item){
+    var plan = planById(item.planId);
+    return '<button class="pop-card" data-act="popular-plan" data-network="'+item.network+'" data-plan="'+item.planId+'" ' +
+      'aria-label="Buy ' + item.network + ' ' + plan.size + ' for ' + money(plan.price) + '">' +
+      '<span class="net-row">' + netBadge(item.network) + esc(item.network) + '</span>' +
+      '<span class="size">' + esc(plan.size) + '</span>' +
+      '<span class="small muted">Valid ' + esc(plan.validity) + '</span>' +
+      '<span class="price-row"><span class="price">' + money(plan.price) + '</span>' +
+      '<span class="buy-pill">Buy</span></span></button>';
+  }).join('');
+}
+function serviceIcon(service){
+  var map = {
+    'Data':['data','tint-teal'], 'Airtime':['phone','tint-sky'],
+    'Electricity':['bolt','tint-amber'], 'Cable TV':['tv','tint-coral'],
+    'Wallet Funding':['wallet','tint-green'], 'Referral Reward':['gift','tint-green'],
+    'Wallet Adjustment':['sliders','tint-slate']
+  };
+  return map[service] || ['history','tint-slate'];
+}
+function txnRow(txn){
+  var si = serviceIcon(txn.service);
+  var title = txn.service + (txn.provider ? ' · ' + txn.provider : '');
+  var sub = txn.detail + ' · ' + (txn.service === 'Data' || txn.service === 'Airtime' ? fmtPhone(txn.recipient) : txn.recipient);
+  var sign = txn.kind === 'credit' ? '+' : '−';
+  return '<button class="txn" data-act="txn" data-ref="' + esc(txn.ref) + '">' +
+    '<span class="tic ' + si[1] + '">' + icon(si[0]) + '</span>' +
+    '<span class="mid"><span class="title">' + esc(title) + '</span><br/>' +
+    '<span class="sub">' + esc(sub) + '</span></span>' +
+    '<span><span class="amt ' + txn.kind + '">' + sign + money(txn.amount) + '</span><br/>' +
+    '<span class="when">' + esc(timeLabel(txn.when)) + '</span></span></button>';
+}
+function renderHome(){
+  var h = new Date().getHours();
+  $('#greetingText').textContent =
+    (h < 12 ? 'Good morning' : h < 17 ? 'Good afternoon' : 'Good evening') + ', Adaeze';
+  renderBalance();
+  var banner = $('#announceBanner');
+  var show = state.announcementOn && !state.announcementDismissed;
+  banner.style.display = show ? 'flex' : 'none';
+  $('#announceText').innerHTML = state.announcement;
+  $('#bellDot').style.display = state.announcementOn ? 'block' : 'none';
+  renderTiles();
+  renderPopular();
+  $('#recentList').innerHTML = state.txns.slice(0,4).map(txnRow).join('') ||
+    '<div class="empty">' + icon('history') + '<p>No transactions yet</p></div>';
+}
+function renderBalance(){
+  $('#walletBalance').textContent = state.balanceHidden ? '₦ ••••••' : money(state.balance);
+  $('#eyeBtn').innerHTML = icon(state.balanceHidden ? 'eye-off' : 'eye');
+  $('#fundBalance').textContent = money(state.balance);
+}
+
+/* ---------------- History ---------------- */
+var HISTORY_FILTERS = ['All','Data','Airtime','Electricity','Cable TV','Wallet Funding'];
+function renderHistoryFilters(){
+  $('#historyFilters').innerHTML = HISTORY_FILTERS.map(function(f){
+    return '<button class="filter-chip' + (state.historyFilter === f ? ' selected' : '') +
+      '" data-act="history-filter" data-filter="' + esc(f) + '">' + esc(f) + '</button>';
+  }).join('');
+}
+function normalize(s){ return String(s).toLowerCase().replace(/[^a-z0-9]/g,''); }
+function renderHistory(){
+  renderHistoryFilters();
+  var q = normalize(state.historyQuery);
+  var list = state.txns.filter(function(t){
+    if (state.historyFilter !== 'All' && t.service !== state.historyFilter) return false;
+    if (!q) return true;
+    var hay = normalize([t.service, t.provider, t.detail, t.recipient, fmtPhone(t.recipient),
+      t.ref, t.amount, money(t.amount)].join(' '));
+    return hay.indexOf(q) >= 0;
+  });
+  if (!list.length){
+    $('#historyList').innerHTML = '<div class="txn-list"><div class="empty">' + icon('search') +
+      '<p><b>No transactions found</b></p><p class="small" style="margin-top:4px">Try a different search or filter.</p></div></div>';
+    return;
+  }
+  var html = '', lastDay = '';
+  list.forEach(function(t){
+    var day = dayLabel(t.when);
+    if (day !== lastDay){
+      if (lastDay) html += '</div>';
+      html += '<div class="day-label">' + esc(day) + '</div><div class="txn-list">';
+      lastDay = day;
+    }
+    html += txnRow(t);
+  });
+  html += '</div>';
+  $('#historyList').innerHTML = html;
+}
+function findTxn(ref){
+  for (var i=0;i<state.txns.length;i++) if (state.txns[i].ref === ref) return state.txns[i];
+  return null;
+}
+</script>
+
+<script>
+"use strict";
+/* ---------------- Buy flow ---------------- */
+function buyAmount(){
+  if (buy.service === 'data') return planById(buy.planId).price;
+  if (buy.service === 'cable') return CABLE_PLANS[buy.provider][buy.cablePlan].price;
+  return Number(buy.amount) || 0;
+}
+function buyDetail(){
+  if (buy.service === 'data'){ var p = planById(buy.planId); return p.size + ' · ' + p.validity; }
+  if (buy.service === 'cable') return CABLE_PLANS[buy.provider][buy.cablePlan].name + ' · 30 days';
+  if (buy.service === 'airtime') return 'Airtime top-up';
+  return buy.meterType === 'Prepaid' ? 'Prepaid token' : 'Postpaid bill payment';
+}
+function buyServiceName(){
+  return {data:'Data', airtime:'Airtime', electricity:'Electricity', cable:'Cable TV'}[buy.service];
+}
+function recipientValid(){
+  var svc = SERVICES[buy.service];
+  return digits(buy.recipient).length === svc.recipientLen;
+}
+function amountValid(){
+  if (buy.service === 'airtime') return buyAmount() >= 50;
+  if (buy.service === 'electricity') return buyAmount() >= 500;
+  return buyAmount() > 0;
+}
+function recipientDisplay(){
+  var d = digits(buy.recipient);
+  if (!d) return '—';
+  if (buy.service === 'data' || buy.service === 'airtime') return fmtPhone(d);
+  return d;
+}
+function syncRecipient(){
+  var el = $('#recipientInput');
+  if (el) buy.recipient = el.value;
+}
+function openService(service, preset){
+  preset = preset || {};
+  buy.service = service;
+  var svc = SERVICES[service];
+  buy.provider = preset.provider && svc.providers.indexOf(preset.provider) >= 0
+    ? preset.provider : svc.providers[0];
+  if (preset.planId) buy.planId = preset.planId;
+  if (service === 'cable') buy.cablePlan = 1;
+  if (service === 'airtime') buy.amount = 500;
+  if (service === 'electricity') buy.amount = 2000;
+  if (digits(buy.recipient).length !== svc.recipientLen) buy.recipient = '';
+  renderBuy();
+  showPage('buy');
+}
+function renderBuy(){
+  var svc = SERVICES[buy.service];
+  $('#buyTitle').textContent = svc.title;
+  $('#buySub').textContent = svc.sub;
+  var html = '';
+
+  html += '<div class="step-label"><span class="n">1</span> Choose ' + esc(svc.providerLabel.toLowerCase()) + '</div>';
+  html += '<div class="provider-row' + (svc.providers.length === 3 ? ' cols3' : '') + '">';
+  html += svc.providers.map(function(name){
+    return '<button class="provider' + (buy.provider === name ? ' selected' : '') +
+      '" data-act="provider" data-provider="' + esc(name) + '" aria-pressed="' + (buy.provider === name) + '">' +
+      netBadge(name) + '<span>' + esc(name) + '</span></button>';
+  }).join('');
+  html += '</div>';
+
+  if (buy.service === 'data'){
+    html += '<div class="step-label"><span class="n">2</span> Choose a data plan</div><div class="plan-grid">';
+    html += state.plans.map(function(p){
+      return '<button class="plan' + (buy.planId === p.id ? ' selected' : '') +
+        '" data-act="plan" data-plan="' + p.id + '" aria-pressed="' + (buy.planId === p.id) + '">' +
+        '<span class="size">' + esc(p.size) + '</span>' +
+        '<span class="validity">' + esc(p.validity) + '</span>' +
+        '<span class="price">' + money(p.price) + '</span></button>';
+    }).join('');
+    html += '</div>';
+  } else if (buy.service === 'cable'){
+    html += '<div class="step-label"><span class="n">2</span> Choose a package</div><div class="plan-grid">';
+    html += CABLE_PLANS[buy.provider].map(function(p, i){
+      return '<button class="plan' + (buy.cablePlan === i ? ' selected' : '') +
+        '" data-act="cable-plan" data-index="' + i + '" aria-pressed="' + (buy.cablePlan === i) + '">' +
+        '<span class="size" style="font-size:15.5px">' + esc(p.name) + '</span>' +
+        '<span class="validity">30 days</span>' +
+        '<span class="price">' + money(p.price) + '</span></button>';
+    }).join('');
+    html += '</div>';
+  } else {
+    var chips = buy.service === 'airtime'
+      ? [100,200,500,1000,2000,5000] : [1000,2000,5000,10000,20000,50000];
+    html += '<div class="step-label"><span class="n">2</span> Choose amount</div><div class="amount-grid">';
+    html += chips.map(function(a){
+      return '<button class="amount-chip' + (Number(buy.amount) === a ? ' selected' : '') +
+        '" data-act="amount-chip" data-amount="' + a + '">' + money(a) + '</button>';
+    }).join('');
+    html += '</div>';
+    html += '<div class="field" style="margin-top:14px"><label for="customAmount">Or enter amount (₦)</label>' +
+      '<input class="input" id="customAmount" type="number" inputmode="numeric" min="0" step="50" ' +
+      'placeholder="' + (buy.service === 'airtime' ? 'Minimum ₦50' : 'Minimum ₦500') + '" value="' +
+      (chips.indexOf(Number(buy.amount)) >= 0 ? '' : esc(buy.amount)) + '" />' +
+      '<div class="error" id="amountError" style="display:none"></div></div>';
+  }
+
+  html += '<div class="step-label"><span class="n">3</span> ' + esc(svc.recipientLabel) + '</div>';
+  if (buy.service === 'electricity'){
+    html += '<div class="seg" style="margin-bottom:13px">' +
+      ['Prepaid','Postpaid'].map(function(t){
+        return '<button type="button" data-act="meter-type" data-type="' + t + '"' +
+          (buy.meterType === t ? ' class="selected"' : '') + '>' + t + ' meter</button>';
+      }).join('') + '</div>';
+  }
+  html += '<div class="field">' +
+    '<input class="input" id="recipientInput" type="tel" inputmode="numeric" autocomplete="off" ' +
+    'maxlength="' + (svc.recipientLen + 2) + '" placeholder="' + esc(svc.recipientHint) + '" ' +
+    'value="' + esc(buy.recipient) + '" aria-label="' + esc(svc.recipientLabel) + '" />' +
+    '<div class="error" id="recipientError" style="display:none"></div>' +
+    '<button class="link-btn demo-fill" data-act="demo-recipient">Use demo ' +
+      (buy.service === 'electricity' ? 'meter' : buy.service === 'cable' ? 'smartcard' : 'number') +
+      ': ' + esc(svc.demoRecipient) + '</button></div>';
+
+  html += '<div class="card summary-card" id="buySummary"></div>';
+  html += '<div class="buy-cta"><button class="btn btn-primary btn-block" id="buyContinue" data-act="buy-continue"></button>' +
+    '<p class="small muted" style="text-align:center;margin-top:10px">You will confirm and enter your PIN next. Demo — no real charge.</p></div>';
+
+  $('#buyBody').innerHTML = html;
+  updateBuySummary();
+}
+function updateBuySummary(){
+  var box = $('#buySummary');
+  if (!box) return;
+  var amt = buyAmount();
+  var enough = amt <= state.balance;
+  box.innerHTML =
+    '<div class="summary-row"><span class="k">Service</span><span class="v">' + esc(buyServiceName()) + '</span></div>' +
+    '<div class="summary-row"><span class="k">Provider</span><span class="v">' + esc(buy.provider) + '</span></div>' +
+    '<div class="summary-row"><span class="k">Detail</span><span class="v">' + esc(buyDetail()) + '</span></div>' +
+    '<div class="summary-row"><span class="k">Recipient</span><span class="v">' + esc(recipientDisplay()) + '</span></div>' +
+    '<div class="summary-row"><span class="k">Wallet balance</span><span class="v' + (enough ? '' : ' warn') + '">' +
+      money(state.balance) + (enough ? '' : ' · insufficient') + '</span></div>' +
+    '<div class="summary-row total"><span class="k" style="color:var(--ink);font-weight:700">Total to pay</span>' +
+    '<span class="v">' + money(amt) + '</span></div>';
+  var btn = $('#buyContinue');
+  if (btn) btn.innerHTML = 'Continue · ' + money(amt);
+}
+function validateBuy(){
+  syncRecipient();
+  var ok = true;
+  var rErr = $('#recipientError');
+  if (!recipientValid()){
+    var svc = SERVICES[buy.service];
+    rErr.textContent = 'Enter a valid ' + svc.recipientLen + '-digit ' + svc.recipientLabel.toLowerCase() + '.';
+    rErr.style.display = 'block'; ok = false;
+  } else if (rErr) rErr.style.display = 'none';
+  var aErr = $('#amountError');
+  if (aErr){
+    if (!amountValid()){
+      aErr.textContent = buy.service === 'airtime' ? 'Minimum airtime is ₦50.' : 'Minimum electricity payment is ₦500.';
+      aErr.style.display = 'block'; ok = false;
+    } else aErr.style.display = 'none';
+  }
+  return ok;
+}
+function openConfirm(){
+  var amt = buyAmount();
+  var enough = amt <= state.balance;
+  var html = '<h3>Confirm payment</h3><p class="sheet-sub">Check the details before you enter your PIN.</p>' +
+    '<div class="receipt-rows">' +
+    row('Service', buyServiceName() + ' · ' + buy.provider) +
+    row('Detail', buyDetail()) +
+    row('Recipient', recipientDisplay()) +
+    row('Wallet balance', money(state.balance)) +
+    row('Amount', money(amt)) +
+    '</div>';
+  if (!enough){
+    html += '<div class="error-box">' + icon('alert') +
+      '<span><b>Insufficient balance.</b> You need ' + money(amt - state.balance) +
+      ' more. Fund your wallet and try again — nothing has been debited.</span></div>' +
+      '<div class="sheet-actions">' +
+      '<button class="btn btn-primary btn-block" data-act="confirm-fund">Fund Wallet</button>' +
+      '<button class="btn btn-ghost btn-block" data-act="sheet-close">Go back</button></div>';
+  } else {
+    html += '<div class="sheet-actions">' +
+      '<button class="btn btn-primary btn-block" data-act="confirm-pay">' + icon('lock','sm') +
+      ' Confirm &amp; enter PIN</button>' +
+      '<button class="btn btn-ghost btn-block" data-act="sheet-close">Cancel</button></div>';
+  }
+  openSheet(html);
+}
+function row(k, v){
+  return '<div class="receipt-row"><span class="k">' + esc(k) + '</span><span class="v">' + esc(v) + '</span></div>';
+}
+
+/* ---------------- PIN pad ---------------- */
+function openPin(title, subtitle, callback){
+  pinValue = '';
+  pinCallback = callback;
+  var keys = ['1','2','3','4','5','6','7','8','9'];
+  var html = '<div style="text-align:center">' +
+    '<div class="receipt-check" style="background:var(--teal-soft);color:var(--teal)">' + icon('lock') + '</div>' +
+    '<h3>' + esc(title) + '</h3><p class="sheet-sub">' + esc(subtitle) + '</p>' +
+    '<div class="pin-dots" id="pinDots">' +
+    '<span class="pin-dot"></span><span class="pin-dot"></span><span class="pin-dot"></span><span class="pin-dot"></span></div>' +
+    '<div class="pin-pad">' +
+    keys.map(function(k){ return '<button class="pin-key" data-act="pin-key" data-key="' + k + '">' + k + '</button>'; }).join('') +
+    '<button class="pin-key ghost" data-act="sheet-close">Cancel</button>' +
+    '<button class="pin-key" data-act="pin-key" data-key="0">0</button>' +
+    '<button class="pin-key ghost" data-act="pin-back" aria-label="Delete last digit">' + icon('backspace') + '</button>' +
+    '</div></div>';
+  openSheet(html);
+}
+function renderPinDots(){
+  $$('#pinDots .pin-dot').forEach(function(d, i){
+    d.classList.toggle('filled', i < pinValue.length);
+  });
+}
+function pinPress(key){
+  if (pinValue.length >= 4) return;
+  pinValue += key;
+  renderPinDots();
+  if (pinValue.length === 4){
+    var cb = pinCallback;
+    setTimeout(function(){
+      pinValue = ''; pinCallback = null;
+      if (cb) cb();
+    }, 220);
+  }
+}
+
+/* ---------------- Purchase / funding ---------------- */
+function syncDemoUser(){ state.users[0].balance = state.balance; }
+function executePurchase(){
+  closeSheet();
+  showProcessing('Processing payment…');
+  var amt = buyAmount();
+  setTimeout(function(){
+    state.balance -= amt;
+    syncDemoUser();
+    state.salesToday += amt;
+    state.txnsToday += 1;
+    var txn = {
+      ref: makeRef(), kind:'debit', service: buyServiceName(), provider: buy.provider,
+      detail: buyDetail(), recipient: digits(buy.recipient), amount: amt,
+      when: new Date(), balanceAfter: state.balance
+    };
+    if (buy.service === 'electricity' && buy.meterType === 'Prepaid') txn.token = makeToken();
+    state.txns.unshift(txn);
+    lastPurchase = txn;
+    hideProcessing();
+    renderHome(); renderHistory(); updateBuySummary();
+    openReceipt(txn, true);
+  }, 1500);
+}
+function creditWallet(amount, provider, detail, donePage){
+  showProcessing('Crediting your wallet…');
+  setTimeout(function(){
+    state.balance += amount;
+    syncDemoUser();
+    var txn = {
+      ref: makeRef(), kind:'credit', service:'Wallet Funding', provider: provider,
+      detail: detail, recipient:'Wallet', amount: amount,
+      when: new Date(), balanceAfter: state.balance
+    };
+    state.txns.unshift(txn);
+    hideProcessing();
+    renderHome(); renderHistory(); renderBalance();
+    openReceipt(txn, false, donePage);
+  }, 1100);
+}
+function openReceipt(txn, isNewPurchase, donePage){
+  var isCredit = txn.kind === 'credit';
+  var title = isNewPurchase ? 'Payment successful'
+    : (txn.service === 'Wallet Funding' ? 'Wallet funded' : 'Transaction receipt');
+  var recipient = (txn.service === 'Data' || txn.service === 'Airtime')
+    ? fmtPhone(txn.recipient) : txn.recipient;
+  var html = '<div class="receipt-head">' +
+    '<div class="receipt-check">' + icon('check') + '</div>' +
+    '<h3>' + title + '</h3>' +
+    '<div class="receipt-amt">' + (isCredit ? '+' : '−') + money(txn.amount) + '</div>' +
+    '<p class="muted small">' + esc(txn.service) + ' · ' + esc(txn.provider) + '</p></div>';
+  if (txn.token){
+    html += '<div class="token-box"><div class="lbl">ELECTRICITY TOKEN</div>' +
+      '<div class="token-num">' + esc(txn.token) + '</div>' +
+      '<button class="copy-btn" data-act="copy" data-copy="' + esc(digits(txn.token)) + '">' +
+      icon('copy') + ' Copy token</button>' +
+      '<p class="small muted" style="margin-top:9px">Enter this token on your prepaid meter.</p></div>';
+  }
+  html += '<div class="receipt-rows">' +
+    row('Status', 'Successful') +
+    row('Detail', txn.detail) +
+    row('Recipient', recipient) +
+    '<div class="receipt-row"><span class="k">Reference</span><span class="v">' + esc(txn.ref) +
+      '<button class="copy-btn" data-act="copy" data-copy="' + esc(txn.ref) + '" data-label="Reference copied">' +
+      icon('copy') + ' Copy</button></span></div>' +
+    row('Date', fullDate(txn.when)) +
+    row('Balance after', money(txn.balanceAfter)) +
+    '</div>';
+  html += '<div class="sheet-actions">';
+  if (isNewPurchase){
+    html += '<button class="btn btn-primary btn-block" data-act="receipt-done" data-page="home">Done</button>' +
+      '<button class="btn btn-ghost btn-block" data-act="buy-again" data-ref="' + esc(txn.ref) + '">Buy again</button>';
+  } else {
+    html += '<button class="btn btn-primary btn-block" data-act="receipt-done" data-page="' +
+      esc(donePage || '') + '">Done</button>';
+  }
+  html += '</div><p class="credit" style="padding-bottom:0">SwiftTop demo receipt · fake data</p>';
+  openSheet(html);
+}
+
+/* ---------------- Admin ---------------- */
+function initials(name){
+  return name.split(' ').map(function(w){ return w.charAt(0); }).slice(0,2).join('').toUpperCase();
+}
+function renderAdminStats(){
+  var blocked = state.users.filter(function(u){ return u.blocked; }).length;
+  var cards = [
+    {icon:'users', lbl:'Total users', num:'1,248', delta:'+18 this week'},
+    {icon:'chart', lbl:'Sales today', num:money(state.salesToday), delta:'Demo figures'},
+    {icon:'history', lbl:'Transactions today', num:String(state.txnsToday), delta:'Demo figures'},
+    {icon:'ban', lbl:'Blocked users', num:String(blocked), delta:'From the sample list below'}
+  ];
+  $('#adminStats').innerHTML = cards.map(function(c){
+    return '<div class="card stat-card"><div class="lbl">' + icon(c.icon) + esc(c.lbl) + '</div>' +
+      '<div class="num">' + esc(c.num) + '</div><div class="delta">' + esc(c.delta) + '</div></div>';
+  }).join('');
+}
+function renderAdminUsers(){
+  $('#adminUsers').innerHTML = state.users.map(function(u){
+    var btn = u.you
+      ? '<button class="block-btn unblock" disabled style="opacity:.55;cursor:default">You</button>'
+      : '<button class="block-btn' + (u.blocked ? ' unblock' : '') + '" data-act="user-toggle" data-user="' + u.id + '">' +
+        (u.blocked ? 'Unblock' : 'Block') + '</button>';
+    return '<div class="user-row"><div class="avatar">' + initials(u.name) + '</div>' +
+      '<div class="mid"><div class="name">' + esc(u.name) + '</div>' +
+      '<div class="sub">' + esc(u.phone) + ' · ' + money(u.balance) + '</div></div>' +
+      '<span class="pill ' + (u.blocked ? 'blocked' : 'active') + '">' + (u.blocked ? 'Blocked' : 'Active') + '</span>' +
+      btn + '</div>';
+  }).join('');
+  var sel = $('#adjUser');
+  var prev = sel.value;
+  sel.innerHTML = state.users.map(function(u){
+    return '<option value="' + u.id + '">' + esc(u.name) + ' — ' + money(u.balance) + '</option>';
+  }).join('');
+  if (prev) sel.value = prev;
+}
+function renderAdminPrices(){
+  $('#adminPrices').innerHTML = state.plans.map(function(p){
+    return '<div class="price-row"><div class="mid"><div class="size">' + esc(p.size) + '</div>' +
+      '<div class="validity">Valid ' + esc(p.validity) + ' · all networks</div></div>' +
+      '<label class="price-input">₦<input type="number" inputmode="numeric" min="1" step="10" ' +
+      'value="' + p.price + '" data-price-for="' + p.id + '" aria-label="Price for ' + esc(p.size) + '" /></label></div>';
+  }).join('');
+}
+function renderAdmin(){
+  renderAdminStats();
+  renderAdminUsers();
+  renderAdminPrices();
+  var toggle = $('#announceToggle');
+  toggle.checked = state.announcementOn;
+  $('#announceStateLabel').textContent = 'Announcement is ' + (state.announcementOn ? 'ON' : 'OFF');
+  var input = $('#announceInput');
+  if (document.activeElement !== input){
+    input.value = state.announcement.replace(/<[^>]+>/g, '');
+  }
+  $$('#adjTypeSeg button').forEach(function(b){
+    b.classList.toggle('selected', b.getAttribute('data-type') === state.adjType);
+  });
+}
+function applyAdjustment(user, amount){
+  if (state.adjType === 'credit') user.balance += amount;
+  else user.balance -= amount;
+  if (user.you){
+    state.balance = user.balance;
+    var txn = {
+      ref: makeRef(), kind: state.adjType, service:'Wallet Adjustment', provider:'Admin',
+      detail: state.adjType === 'credit' ? 'Admin credit' : 'Admin debit',
+      recipient:'Wallet', amount: amount, when: new Date(), balanceAfter: state.balance
+    };
+    state.txns.unshift(txn);
+    renderHome(); renderHistory();
+  }
+  renderAdminStats(); renderAdminUsers();
+  toast((state.adjType === 'credit' ? 'Credited ' : 'Debited ') + user.name + ' ' + money(amount) +
+    '. New balance ' + money(user.balance) + '.');
+}
+</script>
+
+<script>
+"use strict";
+/* ---------------- Events ---------------- */
+document.addEventListener('click', function(e){
+  var el = e.target.closest('[data-act]');
+  if (!el) return;
+  var act = el.getAttribute('data-act');
+
+  if (act === 'nav'){ closeSheet(); showPage(el.getAttribute('data-page')); }
+  else if (act === 'open-service'){ openService(el.getAttribute('data-service')); }
+  else if (act === 'popular-plan'){
+    openService('data', {provider: el.getAttribute('data-network'), planId: el.getAttribute('data-plan')});
+  }
+  else if (act === 'toggle-balance'){
+    state.balanceHidden = !state.balanceHidden;
+    renderBalance();
+  }
+  else if (act === 'dismiss-announce'){
+    state.announcementDismissed = true;
+    renderHome();
+    toast('Announcement dismissed. Turn it back on in Admin demo.');
+  }
+  else if (act === 'bell'){
+    if (state.announcementOn){
+      openSheet('<h3>Announcement</h3><div class="announce" style="margin:16px 0 0">' + icon('mega') +
+        '<p>' + state.announcement + '</p></div>' +
+        '<div class="sheet-actions"><button class="btn btn-primary btn-block" data-act="sheet-close">Got it</button></div>');
+    } else toast('No new notifications.');
+  }
+  else if (act === 'provider'){
+    syncRecipient();
+    buy.provider = el.getAttribute('data-provider');
+    if (buy.service === 'cable') buy.cablePlan = 1;
+    renderBuy();
+  }
+  else if (act === 'plan'){ syncRecipient(); buy.planId = el.getAttribute('data-plan'); renderBuy(); }
+  else if (act === 'cable-plan'){ syncRecipient(); buy.cablePlan = Number(el.getAttribute('data-index')); renderBuy(); }
+  else if (act === 'amount-chip'){
+    syncRecipient();
+    buy.amount = Number(el.getAttribute('data-amount'));
+    renderBuy();
+  }
+  else if (act === 'meter-type'){ syncRecipient(); buy.meterType = el.getAttribute('data-type'); renderBuy(); }
+  else if (act === 'demo-recipient'){
+    buy.recipient = SERVICES[buy.service].demoRecipient;
+    var input = $('#recipientInput');
+    if (input){ input.value = buy.recipient; input.focus(); }
+    var err = $('#recipientError'); if (err) err.style.display = 'none';
+    updateBuySummary();
+  }
+  else if (act === 'buy-continue'){
+    if (!validateBuy()){
+      toast('Please check the highlighted details.');
+      var bad = $('#recipientError').style.display !== 'none' ? $('#recipientInput') : $('#customAmount');
+      if (bad) bad.focus();
+      return;
+    }
+    openConfirm();
+  }
+  else if (act === 'confirm-pay'){
+    openPin('Enter transaction PIN',
+      'Paying ' + money(buyAmount()) + ' for ' + buyServiceName() + '. Any 4 digits work in this demo.',
+      executePurchase);
+  }
+  else if (act === 'confirm-fund'){ closeSheet(); showPage('fund'); }
+  else if (act === 'pin-key'){ pinPress(el.getAttribute('data-key')); }
+  else if (act === 'pin-back'){ pinValue = pinValue.slice(0, -1); renderPinDots(); }
+  else if (act === 'sheet-close'){ closeSheet(); }
+  else if (act === 'copy'){
+    copyText(el.getAttribute('data-copy'), el.getAttribute('data-label') || 'Copied');
+  }
+  else if (act === 'receipt-done'){
+    closeSheet();
+    var page = el.getAttribute('data-page');
+    if (page) showPage(page); else renderBalance();
+  }
+  else if (act === 'buy-again'){
+    var txn = findTxn(el.getAttribute('data-ref'));
+    closeSheet();
+    if (txn){
+      var map = {'Data':'data','Airtime':'airtime','Electricity':'electricity','Cable TV':'cable'};
+      buy.recipient = txn.recipient;
+      openService(map[txn.service] || 'data', {provider: txn.provider});
+    }
+  }
+  else if (act === 'txn'){
+    var t = findTxn(el.getAttribute('data-ref'));
+    if (t) openReceipt(t, false);
+  }
+  else if (act === 'history-filter'){
+    state.historyFilter = el.getAttribute('data-filter');
+    renderHistory();
+  }
+  else if (act === 'fund-transfer'){
+    var amt = Number($('#transferAmount').value);
+    if (!amt || amt < 100){ toast('Enter an amount of at least ₦100.'); $('#transferAmount').focus(); return; }
+    creditWallet(amt, 'Bank transfer', 'Demo Bank transfer', 'home');
+  }
+  else if (act === 'fund-card'){
+    var camt = Number($('#cardAmount').value);
+    if (!camt || camt < 100){ toast('Enter an amount of at least ₦100.'); $('#cardAmount').focus(); return; }
+    if (digits($('#cardNumber').value).length < 12){ toast('Enter the demo card number.'); $('#cardNumber').focus(); return; }
+    creditWallet(camt, 'Debit card', 'Card payment ···· 4242', 'home');
+  }
+  else if (act === 'user-toggle'){
+    var user = null;
+    state.users.forEach(function(u){ if (u.id === el.getAttribute('data-user')) user = u; });
+    if (!user) return;
+    user.blocked = !user.blocked;
+    renderAdminStats(); renderAdminUsers();
+    toast(user.blocked
+      ? user.name + ' is blocked and can no longer sign in or buy.'
+      : user.name + ' is unblocked and can buy again.');
+  }
+  else if (act === 'adj-type'){
+    state.adjType = el.getAttribute('data-type');
+    $$('#adjTypeSeg button').forEach(function(b){
+      b.classList.toggle('selected', b === el);
+    });
+  }
+  else if (act === 'adj-apply'){
+    var sel = $('#adjUser');
+    var target = null;
+    state.users.forEach(function(u){ if (u.id === sel.value) target = u; });
+    var amount = Number($('#adjAmount').value);
+    if (!target){ toast('Choose a user first.'); return; }
+    if (!amount || amount <= 0){ toast('Enter an amount above ₦0.'); $('#adjAmount').focus(); return; }
+    if (state.adjType === 'debit' && amount > target.balance){
+      toast(target.name + ' only has ' + money(target.balance) + '. Debit a smaller amount.');
+      return;
+    }
+    openPin('Enter admin PIN',
+      (state.adjType === 'credit' ? 'Crediting ' : 'Debiting ') + target.name + ' ' + money(amount) +
+      '. Any 4 digits work in this demo.',
+      function(){ closeSheet(); applyAdjustment(target, amount); });
+  }
+  else if (act === 'announce-save'){
+    var text = $('#announceInput').value.trim();
+    if (!text){ toast('Write an announcement first.'); $('#announceInput').focus(); return; }
+    state.announcement = esc(text);
+    state.announcementDismissed = false;
+    renderHome();
+    toast(state.announcementOn
+      ? 'Announcement updated on the customer dashboard.'
+      : 'Announcement saved. Turn it ON to show customers.');
+  }
+  else if (act === 'prices-save'){
+    var inputs = $$('[data-price-for]');
+    var valid = true;
+    inputs.forEach(function(inp){
+      var v = Number(inp.value);
+      if (!v || v <= 0) valid = false;
+    });
+    if (!valid){ toast('Every plan needs a price above ₦0.'); return; }
+    inputs.forEach(function(inp){
+      planById(inp.getAttribute('data-price-for')).price = Math.round(Number(inp.value));
+    });
+    renderPopular();
+    toast('Prices saved. Open Buy Data to see them live.');
+  }
+  else if (act === 'pin-info'){
+    openSheet('<h3>Transaction PIN</h3><p class="sheet-sub" style="margin-top:10px">' +
+      'Every purchase and wallet adjustment asks for a 4-digit PIN. In this demo any 4 digits work — ' +
+      'in the live script each customer sets their own PIN and sensitive changes need their password.</p>' +
+      '<div class="sheet-actions"><button class="btn btn-primary btn-block" data-act="sheet-close">Got it</button></div>');
+  }
+  else if (act === 'reset-demo'){
+    initState();
+    buy = { service:'data', provider:'MTN', planId:'p2', cablePlan:1, amount:500, meterType:'Prepaid', recipient:'' };
+    $('#historySearch').value = '';
+    $('#notifToggle').checked = true;
+    $('#bioToggle').checked = false;
+    renderHome(); renderHistory(); renderAdmin();
+    showPage('home');
+    toast('Demo reset — balance, history and prices restored.');
+  }
+  else if (act === 'signout'){
+    closeSheet();
+    $('#app').classList.remove('on');
+    $('#signin').style.display = 'flex';
+    window.scrollTo(0, 0);
+  }
+});
+
+document.addEventListener('input', function(e){
+  if (e.target.id === 'recipientInput'){
+    buy.recipient = e.target.value;
+    var err = $('#recipientError');
+    if (err && recipientValid()) err.style.display = 'none';
+    updateBuySummary();
+  }
+  else if (e.target.id === 'customAmount'){
+    buy.amount = Number(e.target.value) || 0;
+    $$('.amount-chip').forEach(function(c){
+      c.classList.toggle('selected', Number(c.getAttribute('data-amount')) === buy.amount);
+    });
+    var aErr = $('#amountError');
+    if (aErr && amountValid()) aErr.style.display = 'none';
+    updateBuySummary();
+  }
+  else if (e.target.id === 'historySearch'){
+    state.historyQuery = e.target.value;
+    renderHistory();
+  }
+});
+
+document.addEventListener('change', function(e){
+  if (e.target.id === 'announceToggle'){
+    state.announcementOn = e.target.checked;
+    if (state.announcementOn) state.announcementDismissed = false;
+    $('#announceStateLabel').textContent = 'Announcement is ' + (state.announcementOn ? 'ON' : 'OFF');
+    renderHome();
+    toast(state.announcementOn
+      ? 'Announcement is ON — customers see it now.'
+      : 'Announcement is OFF — hidden from customers.');
+  }
+  else if (e.target.id === 'notifToggle'){
+    toast(e.target.checked ? 'Notifications on.' : 'Notifications off.');
+  }
+  else if (e.target.id === 'bioToggle'){
+    toast(e.target.checked
+      ? 'Biometric sign-in on (demo setting).'
+      : 'Biometric sign-in off.');
+  }
+});
+
+$('#overlay').addEventListener('click', function(e){
+  if (e.target === this) closeSheet();
+});
+document.addEventListener('keydown', function(e){
+  if (e.key === 'Escape' && $('#overlay').classList.contains('on')) closeSheet();
+  if (pinCallback && /^[0-9]$/.test(e.key)) pinPress(e.key);
+  if (pinCallback && e.key === 'Backspace'){ pinValue = pinValue.slice(0, -1); renderPinDots(); }
+});
+
+$('#signinForm').addEventListener('submit', function(e){
+  e.preventDefault();
+  $('#signin').style.display = 'none';
+  $('#app').classList.add('on');
+  showPage('home');
+  toast('Welcome to the SwiftTop demo, Adaeze.');
+});
+
+/* ---------------- Init ---------------- */
+renderHome();
+renderHistory();
+renderAdmin();
+</script>
+</body>
+</html>
