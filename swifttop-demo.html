@@ -860,13 +860,12 @@ main{max-width:1180px;margin:0 auto;padding:6px 16px 118px}
             <span class="sub">13 referrals · ₦2,600 earned</span></span>
             <svg class="ic chev"><use href="#i-chev-r"/></svg>
           </button>
-          <!-- PLACEHOLDER WhatsApp link: replace the number in this href with the seller's real WhatsApp number before publishing. The number is never displayed as text. -->
-          <a class="menu-row" href="https://wa.me/2349066666633?text=Hello%2C%20I%20need%20help%20with%20SwiftTop" target="_blank" rel="noopener">
+          <button class="menu-row" data-act="whatsapp-demo">
             <span class="tic tint-teal"><svg class="ic"><use href="#i-message"/></svg></span>
             <span class="mid"><span class="title">WhatsApp support</span><br/>
-            <span class="sub">Chat with support (placeholder link in demo)</span></span>
+            <span class="sub">Chat with support</span></span>
             <svg class="ic chev"><use href="#i-chev-r"/></svg>
-          </a>
+          </button>
         </div>
 
         <div class="card menu-list">
@@ -1011,8 +1010,7 @@ main{max-width:1180px;margin:0 auto;padding:6px 16px 118px}
 <script>
 "use strict";
 /* SwiftTop VTU demo — fully simulated in the browser. All data is fake.
-   PLACEHOLDER WhatsApp link: search this file for "wa.me/2349066666633"
-   and replace with the seller's real number before publishing. */
+   WhatsApp support is shown as a feature only; no number is included. */
 var $ = function(s, r){ return (r||document).querySelector(s); };
 var $$ = function(s, r){ return Array.prototype.slice.call((r||document).querySelectorAll(s)); };
 function icon(name, cls){ return '<svg class="ic '+(cls||'')+'" aria-hidden="true"><use href="#i-'+name+'"/></svg>'; }
@@ -1229,10 +1227,9 @@ function renderTiles(){
       '<span class="tic ' + t.tint + '">' + icon(t.icon, 'lg') + '</span>' +
       '<span class="tlabel">' + t.label + '</span><span class="tsub">' + t.sub + '</span></button>';
   }).join('');
-  /* PLACEHOLDER WhatsApp link — replace number before publishing; never shown as text. */
-  html += '<a class="tile" href="https://wa.me/2349066666633?text=Hello%2C%20I%20need%20help%20with%20SwiftTop" target="_blank" rel="noopener">' +
+  html += '<button class="tile" data-act="whatsapp-demo">' +
     '<span class="tic tint-teal">' + icon('message','lg') + '</span>' +
-    '<span class="tlabel">WhatsApp</span><span class="tsub">Support</span></a>';
+    '<span class="tlabel">WhatsApp</span><span class="tsub">Support</span></button>';
   $('#serviceTiles').innerHTML = html;
 }
 function renderPopular(){
@@ -1724,7 +1721,8 @@ document.addEventListener('click', function(e){
   if (!el) return;
   var act = el.getAttribute('data-act');
 
-  if (act === 'nav'){ closeSheet(); showPage(el.getAttribute('data-page')); }
+  if (act === 'whatsapp-demo'){ toast('WhatsApp support — your buyers reach you here.'); }
+  else if (act === 'nav'){ closeSheet(); showPage(el.getAttribute('data-page')); }
   else if (act === 'open-service'){ openService(el.getAttribute('data-service')); }
   else if (act === 'popular-plan'){
     openService('data', {provider: el.getAttribute('data-network'), planId: el.getAttribute('data-plan')});
